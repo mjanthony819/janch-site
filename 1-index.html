@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janch — your lab report, in plain words</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="description" content="Janch reads a photo of a lab report and explains every value in English, Telugu or Hindi, with the questions to ask your doctor. No diagnosis.">
+<style>
+:root{
+  /* one accent, swap it here */
+  --accent:#FF5532;
+  --paper:#0d0d0c;
+  --ink:#f2f1ea;
+  --ink-2:#a8a69e;
+  --rule:rgba(242,241,234,.16);
+  --rule-soft:rgba(242,241,234,.08);
+  --band:#111110;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--sans);font-size:11.5px;letter-spacing:.005em;text-transform:none;font-weight:600}
+h1,h2,h3,h4{margin:0;letter-spacing:-.035em;font-weight:600}
+h1{font-size:clamp(38px,4.9vw,66px);line-height:1.02}
+h2{font-size:clamp(24px,2.9vw,38px);line-height:1.08;font-weight:500}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.015em}
+p{margin:0}
+.lede{font-size:clamp(16px,1.35vw,18.5px);color:var(--ink-2);max-width:54ch;margin-top:22px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.eyebrow:before{content:"";width:7px;height:7px;background:var(--accent);display:block;flex:none}
+
+/* header — MSI pattern: tall bar that shrinks on scroll, logo left, nav right, solid CTA */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid transparent;
+  transition:background-color .35s ease,border-color .35s ease}
+.bar{display:flex;align-items:center;gap:40px;height:104px;transition:height .3s ease}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:22px;letter-spacing:-.03em;color:#f4f3ee}
+.brand svg{display:block;height:32px;width:auto}
+nav{display:flex;align-items:center;margin-left:auto}
+nav a{color:rgba(244,243,238,.72);font-size:14px;font-weight:500;letter-spacing:-.01em;padding:0 13px;
+  line-height:104px;position:relative;transition:color .2s ease}
+nav a:hover{color:#f4f3ee}
+nav a:after{content:"";position:absolute;left:13px;right:13px;bottom:32px;height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+nav a:hover:after{transform:scaleX(1)}
+.bar .right{display:flex;align-items:center;gap:18px;margin-left:26px}
+.signin{font-size:14px;font-weight:500;color:rgba(244,243,238,.72)}
+.signin:hover{color:#f4f3ee}
+header.scrolled{background:rgba(13,13,12,.94);border-bottom:1px solid var(--rule);backdrop-filter:blur(10px)}
+header.scrolled .bar{height:72px}
+header.scrolled nav a{line-height:72px}
+header.scrolled nav a:after{bottom:20px}
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;
+  border:1px solid rgba(244,243,238,.25);background:transparent;cursor:pointer;padding:0}
+.burger span{display:block;width:16px;height:1px;background:#f4f3ee;transition:transform .2s ease,opacity .2s ease}
+.burger[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+.mobile-panel{position:fixed;top:64px;left:0;right:0;background:#0d0d0c;border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);transform:translateY(-6px);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;display:none}
+.mobile-panel.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-panel a{display:block;padding:15px 24px;border-bottom:1px solid var(--rule-soft);color:#f4f3ee;font-size:16px}
+.mobile-panel a:last-child{border-bottom:0}
+@media (max-width:900px){
+  nav,.signin{display:none}
+  .burger{display:flex}
+  .bar{gap:12px}
+  .btn-sm{padding:10px 14px;font-size:11.5px;white-space:nowrap;letter-spacing:0}
+  .brand{font-size:19px}
+  .brand svg{height:26px}
+  .mobile-panel{display:block}
+  .bar{height:64px}
+  header.scrolled .bar{height:64px}
+  .hero-inner{padding-top:104px}
+}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);
+  padding:13px 20px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;
+  background:transparent;color:var(--ink);transition:background .15s ease,color .15s ease}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-primary{background:var(--accent)}
+.btn-primary:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:13px;height:13px}
+.btn-sm{padding:11px 18px}
+.txtlink{border-bottom:1px solid var(--rule);padding-bottom:2px}
+.txtlink:hover{border-color:var(--ink)}
+
+/* hero — full-bleed footage, irys composition */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:flex-end}
+.hero-footage{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-footage img{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;
+  transform:translate(-50%,-50%);object-fit:cover;filter:brightness(1) contrast(1.08) saturate(.75)}
+.hero-scrim{position:absolute;inset:0;background:rgba(13,13,12,.22)}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:88px;
+  align-items:center;width:100%;padding-top:168px;padding-bottom:64px}
+.hero .kick{color:rgba(244,243,238,.62);font-size:11px;font-weight:600;letter-spacing:.005em;text-transform:none}
+.hero h1{color:#fff;font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.032em;margin:0;max-width:16ch}
+.hero-sub{margin-top:24px;max-width:50ch;color:rgba(244,243,238,.76);font-size:16.5px;line-height:1.6}
+.hero-cta{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn-light{background:#f4f3ee;border-color:#f4f3ee;color:#0d0d0c}
+.btn-light:hover{background:var(--accent);border-color:var(--accent);color:#0d0d0c}
+.btn-ghost{background:transparent;border-color:rgba(244,243,238,.34);color:#f4f3ee}
+.btn-ghost:hover{background:#f4f3ee;border-color:#f4f3ee;color:#0d0d0c}
+.hero-card{margin:0;width:100%;max-width:262px;justify-self:end}
+.card-media{position:relative;border-radius:14px;overflow:hidden;background:#151513;border:1px solid rgba(244,243,238,.18);aspect-ratio:9/16}
+.card-media video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);background:rgba(13,13,12,.5);color:#fff;display:grid;place-items:center;
+  cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,opacity .2s ease}
+.play svg{width:22px;height:22px;margin-left:3px}
+.play:hover{background:var(--accent);border-color:var(--accent);color:#0d0d0c}
+.card-media.playing .play{opacity:0;pointer-events:none}
+.hero-card figcaption{margin-top:12px;display:grid;gap:5px;color:rgba(244,243,238,.6);
+  font-size:11px;letter-spacing:.005em;text-transform:none;line-height:1.5}
+.hero-strip{position:relative;z-index:1;border-top:1px solid rgba(244,243,238,.16);
+  display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,13,12,.62)}
+.hero-strip span{padding:15px 18px;border-right:1px solid rgba(244,243,238,.1);color:rgba(244,243,238,.6);
+  font-size:11px;letter-spacing:.005em;text-transform:none;line-height:1.45}
+.hero-strip span:last-child{border-right:0}
+.hero-strip b{color:#f4f3ee;font-weight:600}
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;padding-top:76px;padding-bottom:48px}
+  .hero-card{justify-self:center;max-width:272px}
+  .hero-strip{grid-template-columns:1fr 1fr}
+}
+
+/* rule strip */
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;
+  grid-template-columns:repeat(5,1fr)}
+.strip span{padding:16px 18px;border-right:1px solid var(--rule-soft);color:var(--ink-2);line-height:1.4}
+.strip span:last-child{border-right:0}
+.strip b{color:var(--ink);font-weight:600}
+
+/* generic section */
+section{padding:76px 0}
+.sec-head{max-width:840px}
+.sec-head h2{margin-top:18px}
+
+/* two-up */
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:48px}
+.two > div{padding:34px 34px 34px 0}
+.two > div + div{border-left:1px solid var(--rule);padding-left:34px}
+.two ul,.cols ul{list-style:none;padding:0;margin:22px 0 0}
+.two li,.cols li{padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)}
+.two li:before,.cols li:before{content:"— ";color:var(--ink)}
+.two .foot{margin-top:26px}
+
+/* three columns */
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:48px}
+.three > div{padding:32px 30px 0 0}
+.three > div + div{border-left:1px solid var(--rule);padding-left:30px}
+.three h3{margin-bottom:12px}
+.three p{color:var(--ink-2);font-size:15.5px}
+
+/* features */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:56px;
+  padding:40px 0;border-top:1px solid var(--rule);align-items:start}
+.feature .kicker{color:var(--ink-2);margin-bottom:14px}
+.feature h3{font-size:22px;margin-bottom:14px}
+.feature p{color:var(--ink-2);max-width:50ch}
+.feature.solo{grid-template-columns:minmax(0,1fr)}
+.feature.solo p{max-width:64ch}
+.feature .num{font-size:11.5px;font-weight:600;letter-spacing:.005em;color:var(--ink-2)}
+
+/* typographic value list (no fake chrome) */
+.vals{margin-top:6px}
+.vals div{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:16px;white-space:normal;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:14.5px}
+.vals b{font-weight:600}
+.vals div > :not(:first-child){white-space:nowrap}
+.vals div > :first-child{min-width:0}
+.vals em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:none;
+  border:1px solid var(--ink);padding:3px 6px}
+.vals .hi em{background:var(--accent);border-color:var(--accent);color:#0d0d0c}
+.vals .dim{color:var(--ink-2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:48px}
+.steps > div{padding:30px 30px 0 0}
+.steps > div + div{border-left:1px solid var(--rule);padding-left:30px}
+.steps .n{color:var(--ink-2);margin-bottom:14px}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--ink-2);font-size:15.5px}
+
+/* inverted band */
+.invert{background:var(--band);color:var(--ink)}
+.invert .eyebrow,.invert .lede,.invert p,.invert li{color:var(--ink-2)}
+.invert .eyebrow:before{background:var(--accent)}
+.invert .three{border-top-color:var(--rule)}
+.invert .three > div + div{border-left-color:var(--rule)}
+.invert h3{color:var(--ink)}
+
+/* price */
+.price{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:48px}
+.price > div{padding:32px 34px 0 0}
+.price > div + div{border-left:1px solid var(--rule);padding-left:34px}
+.amount{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;font-weight:600;line-height:1}
+.amount small{font-size:11.5px;font-weight:500;letter-spacing:.005em;text-transform:none;
+  font-weight:400;color:var(--ink-2);margin-left:10px}
+
+/* footer */
+footer{border-top:1px solid var(--rule);padding:56px 0 40px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.fcols .head{color:var(--ink);margin-bottom:14px}
+.fcols a.brand{display:flex;margin-bottom:14px}
+.fcols p,.fcols a{color:var(--ink-2);font-size:14.5px;display:block;padding:5px 0}
+.fcols a:hover{color:var(--ink)}
+.fine{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule-soft);color:var(--ink-2);font-size:13px;max-width:96ch}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:48px}
+  .strip{grid-template-columns:1fr 1fr}
+  .two,.three,.steps,.price,.feature,.fcols{grid-template-columns:1fr}
+  .two > div,.three > div,.steps > div,.price > div{padding-right:0}
+  .two > div + div,.three > div + div,.steps > div + div,.price > div + div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  nav{display:none}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Janch"><svg class="mark" viewBox="0 0 86.3 34" height="32" width="81.2" aria-hidden="true" focusable="false" role="img"><title>Janch</title><g transform="scale(0.03393214)"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z"/><path fill="#DC3801" d="M128 67L195 0L313 126Z"/><path fill="#DC3801" d="M553 110L633 190L503 316Z"/><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z"/></g><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#doctor">Doctor link</a>
+      <a href="#data">Your data</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <div class="right">
+      <a class="signin" href="#get">Sign in</a>
+      <a class="btn btn-light btn-sm" href="#get">Get the app</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mpanel">
+    <a href="#how">How it works</a>
+    <a href="#doctor">Doctor link</a>
+    <a href="#data">Your data</a>
+    <a href="#limits">Limits</a>
+    <a href="#get">Sign in</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-footage" aria-hidden="true">
+    <img src="media/hero-bg.jpg" width="1920" height="1080" alt="">
+    <span class="hero-scrim"></span>
+  </div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <h1>Your lab report,<br>in plain words.</h1>
+      <p class="hero-sub">Photograph a report. Every value comes back with its range and a high, normal or low mark, in your language.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#how">See how it works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#doctor">Open a doctor link</a>
+      </div>
+    </div>
+    <figure class="hero-card">
+      <div class="card-media" id="cardMedia">
+        <video id="demo" poster="media/poster.jpg" playsinline muted loop preload="metadata">
+          <source src="media/walkthrough.mp4" type="video/mp4">
+        </video>
+        <button class="play" id="play" aria-label="Play the 31 second walkthrough">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+      <figcaption>
+        <span>31 seconds, recorded in the app</span>
+        <span>Synthetic sample report</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="hero-strip mono">
+    <span><b>MedGemma 4B</b> on your laptop</span>
+    <span><b>English · తెలుగు · हिन्दी</b></span>
+    <span><b>No diagnosis</b>, ever</span>
+    <span><b>Works offline</b> once installed</span>
+    <span><b>Nothing</b> leaves your network</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">02 — One app, two halves</p>
+      <h2>Reading happens on your laptop.<br>The rest is optional.</h2>
+      <p class="lede">The model is yours. Accounts, saved reports and doctor links are there if you want them, and the reading works without any of it.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>The phone</h3>
+        <p style="color:var(--ink-2);font-size:15.5px;margin-top:10px">Camera, language, the explanation, and Listen. Works as a guest with no account at all.</p>
+        <ul>
+          <li>Photograph or pick a page</li>
+          <li>English, Telugu or Hindi, one tap to switch</li>
+          <li>Listen reads it aloud with the phone's own voice</li>
+        </ul>
+        <p class="foot"><a class="btn" href="#get">Get the app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div>
+        <h3>The laptop</h3>
+        <p style="color:var(--ink-2);font-size:15.5px;margin-top:10px">MedGemma 4B, running locally. The photo goes from the phone to your own machine over your own Wi-Fi, and stops there.</p>
+        <ul>
+          <li>No cloud, no API key, no cost per scan</li>
+          <li>20 to 90 seconds on a CPU laptop</li>
+          <li>One command to pull the model</li>
+        </ul>
+        <p class="foot"><a class="btn" href="#get">Set up the model
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">03 — Where it draws the line</p>
+      <h2>Three things Janch will not do.</h2>
+    </div>
+    <div class="three">
+      <div>
+        <h3>It will not diagnose.</h3>
+        <p>There is no diagnosis field in the output, by design. It explains what the report says and hands the decision to the doctor.</p>
+      </div>
+      <div>
+        <h3>It will not guess a value.</h3>
+        <p>If a row is blurry or cut off, the report says so in a "not readable" list instead of inventing a number.</p>
+      </div>
+      <div>
+        <h3>It will not send your photo anywhere.</h3>
+        <p>The image goes to your laptop and stays there. Saving a report to an account is a separate, deliberate tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">04 — What you actually see</p>
+      <h2>Every value, against the printed range.</h2>
+    </div>
+
+    <div class="feature solo">
+      <div>
+        <p class="kicker mono">01 — The summary</p>
+        <h3>A paragraph, not a wall of numbers.</h3>
+        <p>What the report is, which numbers are off, and what that usually means, in the language you picked.</p>
+      </div>
+    </div>
+
+    <div class="feature wide">
+      <div>
+        <p class="kicker mono">02 — The values</p>
+        <h3>High, low or normal, with the range it came from.</h3>
+        <p>Each row keeps the value, the unit and the range printed on the paper, plus one plain sentence about what that value does in the body.</p>
+      </div>
+      <div class="vals">
+        <div class="hi"><span>Haemoglobin</span><span class="dim">13.0 – 17.0</span><b>9.8</b><em>Low</em></div>
+        <div class="hi"><span>Fasting glucose</span><span class="dim">70 – 100</span><b>126</b><em>High</em></div>
+        <div><span>Platelets</span><span class="dim">1.5 – 4.5</span><b>1.9</b><em>Normal</em></div>
+      </div>
+    </div>
+
+    <div class="feature solo">
+      <div>
+        <p class="kicker mono">03 — The questions</p>
+        <h3>Three to five things worth asking.</h3>
+        <p>Written for a short consultation, in your language, so the appointment starts with the right question instead of the first one you think of.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <p class="kicker mono">04 — Listen</p>
+        <h3>Read aloud, offline.</h3>
+        <p>The phone's own text-to-speech reads the summary, the flagged values and the questions. No audio leaves the device, and it works with no connection.</p>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--ink-2)">On the result screen</p>
+        <p style="margin-top:12px;font-size:15.5px">Listen to this explanation</p>
+        <p class="mono" style="color:var(--ink-2);margin-top:8px">Telugu voice, on this phone</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doctor">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">05 — Hand it to a doctor</p>
+      <h2>A link and a PIN. Nothing to install.</h2>
+      <p class="lede">The doctor's browser opens a read-only page: the summary, every value with its chip, the questions, and the date the link dies.</p>
+    </div>
+    <div class="steps">
+      <div>
+        <p class="n mono">Step 01</p>
+        <h3>Make the link</h3>
+        <p>One tap on the report you saved. Janch makes a random token and a 4-digit PIN.</p>
+      </div>
+      <div>
+        <p class="n mono">Step 02</p>
+        <h3>Send them separately</h3>
+        <p>WhatsApp the link, say the PIN out loud. Neither half is much use alone.</p>
+      </div>
+      <div>
+        <p class="n mono">Step 03</p>
+        <h3>It expires on its own</h3>
+        <p>Seven days by default, revocable any time, and it stops after 50 views.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invert" id="data">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:900px">
+      <p class="eyebrow mono">06 — Where your data goes</p>
+      <h2>The database cannot read your report unless you are the one asking.</h2>
+      <p class="lede">Row level security is on for every table, and the public key has no grant on any of them. The only door a doctor's browser can knock on is one function that checks the token, the PIN, the expiry and the view count first.</p>
+    </div>
+    <div class="three">
+      <div><h3>Photos stay local</h3><p>The image never reaches a server. Only the text you choose to save is stored, under your own user id.</p></div>
+      <div><h3>Hashes, not secrets</h3><p>Share tokens and PINs are stored as hashes. A dump of the table does not hand anyone a working link.</p></div>
+      <div><h3>Rate limited</h3><p>Ten wrong PINs in ten minutes locks that share down, per address, before anyone can sit and guess.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">07 — What it costs</p>
+      <h2>Free while it is a student project.</h2>
+      <p class="lede">There is no pricing page to hide behind. Here is the honest shape of it.</p>
+    </div>
+    <div class="price">
+      <div>
+        <div class="amount">₹0<small>per scan</small></div>
+        <p style="color:var(--ink-2);font-size:15.5px;margin-top:16px">The model runs on hardware you already own, so a scan costs nothing but electricity and a minute of waiting.</p>
+        <ul style="list-style:none;padding:0;margin:22px 0 0">
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">MedGemma 4B, open weights, one command</li>
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">No API key, no per-report billing</li>
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">Works with the laptop offline</li>
+        </ul>
+      </div>
+      <div>
+        <div class="amount">A pilot<small>is the next step</small></div>
+        <p style="color:var(--ink-2);font-size:15.5px;margin-top:16px">What this needs before it is a product: a hundred real reports, compared line by line with the printed values, and a native speaker reviewing the Telugu and Hindi.</p>
+        <ul style="list-style:none;padding:0;margin:22px 0 0">
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">Accuracy on real photos is unmeasured</li>
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">Handwriting is weak; printed reports first</li>
+          <li style="padding:11px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2)">Not a medical device, and not positioned as one</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="get">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="#top" aria-label="Janch" style="margin-bottom:14px"><svg class="mark" viewBox="0 0 86.3 34" height="24" width="60.9" aria-hidden="true" focusable="false" role="img"><title>Janch</title><g transform="scale(0.03393214)"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z"/><path fill="#DC3801" d="M128 67L195 0L313 126Z"/><path fill="#DC3801" d="M553 110L633 190L503 316Z"/><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z"/></g><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
+        <p style="max-width:36ch">A lab report, explained in the language you actually think in. Built as a student project, tested in the open.</p>
+      </div>
+      <div>
+        <p class="mono head">The app</p>
+        <p>Source on GitHub, private while it is a student project</p>
+        <p>Expo Go, Android and iOS</p>
+        <p>Model: MedGemma 4B via Ollama</p>
+      </div>
+      <div>
+        <p class="mono head">Read next</p>
+        <a href="#how">How it works</a>
+        <a href="#doctor">Doctor links</a>
+        <a href="#limits">Limits</a>
+      </div>
+    </div>
+    <p class="fine">Janch explains a report. It does not diagnose anything, and it does not give dosing advice. Every document and every model output on this page is synthetic and labelled as a stand-in. Built by M J Anthony, a dual degree student.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('demo'), b=document.getElementById('play'), m=document.getElementById('cardMedia');
+  if(!v||!b||!m) return;
+  function toggle(){
+    if(v.paused){ v.play().catch(function(){}); } else { v.pause(); }
+  }
+  b.addEventListener('click',function(e){e.preventDefault();toggle();});
+  v.addEventListener('click',toggle);
+  v.addEventListener('loadedmetadata',function(){ if(v.paused && v.currentTime===0){ try{v.currentTime=16;}catch(e){} } });
+  v.addEventListener('play',function(){m.classList.add('playing');});
+  v.addEventListener('pause',function(){m.classList.remove('playing');});
+  v.addEventListener('ended',function(){m.classList.remove('playing');});
+})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById('siteHeader');
+  function onScroll(){ if(!h) return; h.classList.toggle('scrolled', window.scrollY>24); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  var b=document.getElementById('burger'), p=document.getElementById('mpanel');
+  if(b&&p){
+    b.addEventListener('click',function(){
+      var open=p.classList.toggle('open');
+      b.setAttribute('aria-expanded', open?'true':'false');
+    });
+    p.addEventListener('click',function(e){ if(e.target.tagName==='A'){ p.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
+  }
+})();
+</script>
+</body>
+</html>
