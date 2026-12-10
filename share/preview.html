@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Janch · doctor view preview (sample data)</title>
+    <link rel="stylesheet" href="./share.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { renderShare } from './render.js';
+
+      // Sample data only. This page exists to check the design and to show what
+      // a doctor sees, without needing a Supabase project.
+      const report = {
+        scope: 'report',
+        label: 'Shared by the report owner',
+        expires_at: '2026-12-16T18:00:00+05:30',
+        report: {
+          document_type: 'Complete Blood Count (CBC)',
+          patient_name: 'Sample Patient',
+          patient_age: '54',
+          patient_sex: 'Male',
+          report_date: '2026-12-01',
+          summary:
+            'Most of this report sits inside the printed ranges. Haemoglobin is a little below the range, which can happen with low iron, recent blood loss, or simply a lab that measures slightly differently. Nothing here is an emergency, and the numbers should be read next to how the person actually feels.',
+          questions: [
+            'Is this haemoglobin level low enough to look for iron deficiency?',
+            'Should we repeat this test in a few weeks, or is one reading enough?',
+            'Could any medicine or recent illness explain the lower haemoglobin?',
+          ],
+          unreadable: ['MCV (cut off in the photo)'],
+        },
+        values: [
+          { name: 'Haemoglobin', value_text: '11.2', unit: 'g/dL', reference_range: '13.0 – 17.0', status: 'low',
+            plain: 'Below the printed range. Carries oxygen in the blood.' },
+          { name: 'WBC', value_text: '7,400', unit: '/uL', reference_range: '4,000 – 11,000', status: 'normal',
+            plain: 'Inside the printed range. White cells fight infection.' },
+          { name: 'Platelets', value_text: '2.1', unit: 'lakh/uL', reference_range: '1.5 – 4.1', status: 'normal',
+            plain: 'Inside the printed range. Helps blood clot.' },
+          { name: 'Fasting glucose', value_text: '118', unit: 'mg/dL', reference_range: '70 – 100', status: 'high',
+            plain: 'Above the printed range. A single reading is not a diagnosis.' },
+        ],
+      };
+
+      const trend = {
+        scope: 'trend',
+        label: 'Shared by the report owner',
+        expires_at: '2026-12-16T18:00:00+05:30',
+        reports: [
+          { document_type: 'CBC', report_date: '2026-12-01' },
+          { document_type: 'CBC', report_date: '2026-09-14' },
+          { document_type: 'CBC', report_date: '2026-06-02' },
+        ],
+        values: [
+          { name: 'Haemoglobin', value_text: '11.2', unit: 'g/dL', reference_range: '13.0 – 17.0', status: 'low', report_date: '2026-12-01' },
+          { name: 'Haemoglobin', value_text: '11.9', unit: 'g/dL', reference_range: '13.0 – 17.0', status: 'low', report_date: '2026-09-14' },
+          { name: 'Haemoglobin', value_text: '13.4', unit: 'g/dL', reference_range: '13.0 – 17.0', status: 'normal', report_date: '2026-06-02' },
+          { name: 'Fasting glucose', value_text: '118', unit: 'mg/dL', reference_range: '70 – 100', status: 'high', report_date: '2026-12-01' },
+          { name: 'Fasting glucose', value_text: '104', unit: 'mg/dL', reference_range: '70 – 100', status: 'high', report_date: '2026-09-14' },
+          { name: 'Fasting glucose', value_text: '92', unit: 'mg/dL', reference_range: '70 – 100', status: 'normal', report_date: '2026-06-02' },
+        ],
+      };
+
+      const which = new URLSearchParams(location.search).get('view');
+      renderShare(document.getElementById('app'), which === 'trend' ? trend : report);
+    </script>
+  </body>
+</html>
