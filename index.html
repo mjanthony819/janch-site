@@ -59,13 +59,13 @@ nav a:hover{color:var(--ink)}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:flex-end}
 .hero-footage{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-footage img{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;
-  transform:translate(-50%,-50%);object-fit:cover;filter:brightness(.82) contrast(1.06) saturate(.9)}
-.hero-scrim{position:absolute;inset:0;background:rgba(13,13,12,.34)}
+  transform:translate(-50%,-50%);object-fit:cover;filter:brightness(1) contrast(1.08) saturate(.75)}
+.hero-scrim{position:absolute;inset:0;background:rgba(13,13,12,.22)}
 .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:88px;
   align-items:center;width:100%;padding-top:104px;padding-bottom:64px}
 .hero .kick{color:rgba(244,243,238,.58);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{color:#fff;font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.032em;margin:20px 0 0;max-width:16ch}
-.hero-sub{margin-top:24px;max-width:44ch;color:rgba(244,243,238,.76);font-size:16.5px;line-height:1.6}
+.hero-sub{margin-top:24px;max-width:50ch;color:rgba(244,243,238,.76);font-size:16.5px;line-height:1.6}
 .hero-cta{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
 .btn-light{background:#f4f3ee;border-color:#f4f3ee;color:#0d0d0c}
 .btn-light:hover{background:var(--accent);border-color:var(--accent);color:#0d0d0c}
@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     <div class="hero-copy">
       <p class="kick mono">Janch · student project · VIT-AP</p>
       <h1>Your lab report,<br>in plain words.</h1>
-      <p class="hero-sub">Photograph a lab report or a prescription. Every value comes back with its printed range and a high, normal or low mark, in English, Telugu or Hindi.</p>
+      <p class="hero-sub">Photograph a report. Every value comes back with its range and a high, normal or low mark, in your language.</p>
       <div class="hero-cta">
         <a class="btn btn-light" href="#how">See how it works
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -457,7 +457,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   var v=document.getElementById('demo'), b=document.getElementById('play'), m=document.getElementById('cardMedia');
   if(!v||!b||!m) return;
   function toggle(){
-    if(v.paused){ v.muted=false; v.play(); } else { v.pause(); }
+    if(v.paused){ v.play().catch(function(){}); } else { v.pause(); }
   }
   b.addEventListener('click',function(e){e.preventDefault();toggle();});
   v.addEventListener('click',toggle);
