@@ -9,11 +9,12 @@
 :root{
   /* one accent, swap it here */
   --accent:#c9f24d;
-  --paper:#f5f4f0;
-  --ink:#141413;
-  --ink-2:#4b4b45;
-  --rule:rgba(20,20,19,.18);
-  --rule-soft:rgba(20,20,19,.10);
+  --paper:#0d0d0c;
+  --ink:#f2f1ea;
+  --ink-2:#a8a69e;
+  --rule:rgba(242,241,234,.16);
+  --rule-soft:rgba(242,241,234,.08);
+  --band:#111110;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --max:1240px;
@@ -55,13 +56,21 @@ nav a:hover{color:var(--ink)}
 .txtlink:hover{border-color:var(--ink)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:64px;
+.hero-wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.herobg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.herobg video,.herobg img{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;
+  width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;opacity:.5}
+.herobg:after{content:"";position:absolute;inset:0;background:rgba(13,13,12,.42)}
+@media (prefers-reduced-motion:reduce){.herobg video{display:none}.herobg img{display:block}}
+@media not (prefers-reduced-motion:reduce){.herobg img{display:none}}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:64px;
   padding:74px 0 60px;align-items:start}
 .hero .meta{display:flex;gap:18px;color:var(--ink-2);margin-bottom:26px;flex-wrap:wrap}
 .hero .cta{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
 .hero .under{margin-top:20px;color:var(--ink-2);font-size:14px}
 figure{margin:0}
-figure .frame{border:1px solid var(--rule);background:#fff;overflow:hidden}
+figure .frame{border:1px solid var(--rule);background:#151513;overflow:hidden;padding:10px}
+figure .frame img{filter:brightness(.97)}
 figure .frame img{width:100%;height:auto}
 .hero figure .frame{max-height:560px}
 .feature .frame{max-height:360px}
@@ -123,12 +132,12 @@ section{padding:76px 0}
 .steps p{color:var(--ink-2);font-size:15.5px}
 
 /* inverted band */
-.invert{background:var(--ink);color:var(--paper)}
-.invert .eyebrow,.invert .lede,.invert p,.invert li{color:rgba(245,244,240,.72)}
+.invert{background:var(--band);color:var(--ink)}
+.invert .eyebrow,.invert .lede,.invert p,.invert li{color:var(--ink-2)}
 .invert .eyebrow:before{background:var(--accent)}
-.invert .three{border-top-color:rgba(245,244,240,.22)}
-.invert .three > div + div{border-left-color:rgba(245,244,240,.22)}
-.invert h3{color:var(--paper)}
+.invert .three{border-top-color:var(--rule)}
+.invert .three > div + div{border-left-color:var(--rule)}
+.invert h3{color:var(--ink)}
 
 /* price */
 .price{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:48px}
@@ -176,7 +185,15 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   </div>
 </header>
 
-<section class="hero wrap" id="top" style="padding-left:32px;padding-right:32px">
+<div class="hero-wrap" id="top">
+  <div class="herobg" aria-hidden="true">
+    <video autoplay muted loop playsinline poster="loop/poster.png">
+      <source src="loop/hero.webm" type="video/webm">
+      <source src="loop/hero.mp4" type="video/mp4">
+    </video>
+    <img src="loop/poster.png" alt="">
+  </div>
+  <section class="hero wrap" style="padding-left:32px;padding-right:32px">
   <div>
     <div class="meta mono">
       <span>Student project</span>
@@ -196,7 +213,8 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     <div class="frame"><img src="shots/values.png" width="640" height="1385" alt="The Janch result screen: each value with its range and a High, Normal or Low chip, then the questions to ask the doctor."></div>
     <figcaption class="mono">The result screen, as it runs today. Sample report, synthetic data.</figcaption>
   </figure>
-</section>
+  </section>
+</div>
 
 <div class="strip mono">
   <span><b>MedGemma 4B</b> on your laptop</span>

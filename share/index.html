@@ -93,10 +93,10 @@
               <p class="note">Enter the PIN the owner sent you separately.</p>
               <form id="pin-form" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
                 <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8"
-                       aria-label="PIN" style="flex:1;min-width:160px;padding:10px 12px;border:1px solid #e2e8ee;border-radius:10px;font-size:16px" />
+                       aria-label="PIN" style="flex:1;min-width:160px;padding:10px 12px;border:1px solid rgba(244,243,238,.22);border-radius:0;background:transparent;color:#f4f3ee;font-size:16px" />
                 <button class="print" type="submit">Open</button>
               </form>
-              <p class="note" id="pin-err" style="color:#9b1c1c">${wrong ? 'That PIN was not right. Try again.' : ''}</p>
+              <p class="note" id="pin-err" style="color:#ff9b8a">${wrong ? 'That PIN was not right. Try again.' : ''}</p>
             </section>`);
           document.getElementById('pin-form').addEventListener('submit', (ev) => {
             ev.preventDefault();
