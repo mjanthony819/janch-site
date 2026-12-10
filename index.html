@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janch — your lab report, in plain words</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <meta name="description" content="Janch reads a photo of a lab report and explains every value in English, Telugu or Hindi, with the questions to ask your doctor. No diagnosis.">
 <style>
 :root{
@@ -40,7 +42,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;bor
   transition:background-color .35s ease,border-color .35s ease}
 .bar{display:flex;align-items:center;gap:40px;height:104px;transition:height .3s ease}
 .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:22px;letter-spacing:-.03em;color:#f4f3ee}
-.brand i{width:26px;height:26px;background:var(--accent);display:block;flex:none}
+.brand svg{display:block;height:28px;width:auto}
 nav{display:flex;align-items:center;margin-left:auto}
 nav a{color:rgba(244,243,238,.72);font-size:14px;font-weight:500;letter-spacing:-.01em;padding:0 13px;
   line-height:104px;position:relative;transition:color .2s ease}
@@ -72,7 +74,7 @@ header.scrolled nav a:after{bottom:20px}
   .bar{gap:12px}
   .btn-sm{padding:10px 14px;font-size:11.5px;white-space:nowrap;letter-spacing:0}
   .brand{font-size:19px}
-  .brand i{width:22px;height:22px}
+  .brand svg{height:24px}
   .mobile-panel{display:block}
   .bar{height:64px}
   header.scrolled .bar{height:64px}
@@ -168,9 +170,11 @@ section{padding:76px 0}
 
 /* typographic value list (no fake chrome) */
 .vals{margin-top:6px}
-.vals div{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:16px;white-space:nowrap;align-items:baseline;
+.vals div{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:16px;white-space:normal;align-items:baseline;
   padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:14.5px}
 .vals b{font-weight:600}
+.vals div > :not(:first-child){white-space:nowrap}
+.vals div > :first-child{min-width:0}
 .vals em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:none;
   border:1px solid var(--ink);padding:3px 6px}
 .vals .hi em{background:var(--accent);border-color:var(--ink)}
@@ -224,7 +228,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <header id="siteHeader">
   <div class="wrap bar">
-    <a class="brand" href="#top"><i></i><span>Janch</span></a>
+    <a class="brand" href="#top" aria-label="Janch"><svg class="mark" viewBox="0 0 92 26" height="28" width="99" aria-hidden="true" focusable="false"><title>Janch</title><g transform="scale(0.81250000)"><path fill="#f4512c" fill-rule="evenodd" d="M3 3H21V21H3Z M11 11H29V29H11Z"/></g><g fill="#f4f3ee"><path transform="translate(37.000 20.667) scale(0.01916667 -0.01916667)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(42.673 20.667) scale(0.01916667 -0.01916667)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(55.304 20.667) scale(0.01916667 -0.01916667)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(67.743 20.667) scale(0.01916667 -0.01916667)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(79.032 20.667) scale(0.01916667 -0.01916667)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
     <nav>
       <a href="#how">How it works</a>
       <a href="#doctor">Doctor link</a>
@@ -469,7 +473,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   <div class="wrap">
     <div class="fcols">
       <div>
-        <a class="brand" href="#top" style="font-size:19px;margin-bottom:14px"><i></i>Janch</a>
+        <a class="brand" href="#top" aria-label="Janch" style="margin-bottom:14px"><svg class="mark" viewBox="0 0 92 26" height="24" width="85" aria-hidden="true" focusable="false"><title>Janch</title><g transform="scale(0.81250000)"><path fill="#f4512c" fill-rule="evenodd" d="M3 3H21V21H3Z M11 11H29V29H11Z"/></g><g fill="#f4f3ee"><path transform="translate(37.000 20.667) scale(0.01916667 -0.01916667)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(42.673 20.667) scale(0.01916667 -0.01916667)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(55.304 20.667) scale(0.01916667 -0.01916667)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(67.743 20.667) scale(0.01916667 -0.01916667)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(79.032 20.667) scale(0.01916667 -0.01916667)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
         <p style="max-width:36ch">A lab report, explained in the language you actually think in. Built as a student project, tested in the open.</p>
       </div>
       <div>
