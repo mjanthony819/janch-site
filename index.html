@@ -163,6 +163,8 @@ section{padding:76px 0}
 .feature .kicker{color:var(--ink-2);margin-bottom:14px}
 .feature h3{font-size:22px;margin-bottom:14px}
 .feature p{color:var(--ink-2);max-width:50ch}
+.feature.solo{grid-template-columns:minmax(0,1fr)}
+.feature.solo p{max-width:64ch}
 .feature .num{font-family:var(--mono);font-size:11px;letter-spacing:.11em;color:var(--ink-2)}
 
 /* typographic value list (no fake chrome) */
@@ -348,15 +350,12 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
       <h2>Every value, against the printed range.</h2>
     </div>
 
-    <div class="feature">
+    <div class="feature solo">
       <div>
         <p class="kicker mono">01 — The summary</p>
         <h3>A paragraph, not a wall of numbers.</h3>
         <p>What the report is, which numbers are off, and what that usually means, in the language you picked.</p>
       </div>
-      <figure>
-        <div class="frame"><img src="shots/summary.png" width="640" height="1385" alt="Top of the Janch result screen: the summary paragraph in the chosen language, then the first values." loading="lazy"></div>
-      </figure>
     </div>
 
     <div class="feature wide">
@@ -372,15 +371,12 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
       </div>
     </div>
 
-    <div class="feature">
+    <div class="feature solo">
       <div>
         <p class="kicker mono">03 — The questions</p>
         <h3>Three to five things worth asking.</h3>
         <p>Written for a short consultation, in your language, so the appointment starts with the right question instead of the first one you think of.</p>
       </div>
-      <figure>
-        <div class="frame"><img src="shots/questions.png" width="640" height="1385" alt="The questions section of the Janch result screen." loading="lazy"></div>
-      </figure>
     </div>
 
     <div class="feature">
