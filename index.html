@@ -503,7 +503,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   }
   b.addEventListener('click',function(e){e.preventDefault();toggle();});
   v.addEventListener('click',toggle);
-  v.addEventListener('loadedmetadata',function(){ if(v.paused && v.currentTime===0){ try{v.currentTime=9;}catch(e){} } });
+  v.addEventListener('loadedmetadata',function(){ if(v.paused && v.currentTime===0){ try{v.currentTime=16;}catch(e){} } });
   v.addEventListener('play',function(){m.classList.add('playing');});
   v.addEventListener('pause',function(){m.classList.remove('playing');});
   v.addEventListener('ended',function(){m.classList.remove('playing');});
