@@ -223,9 +223,59 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   nav{display:none}
   section{padding:56px 0}
 }
+
+/* ---- logo reveal (runs once per session, ~0.9s) ---- */
+#jreveal{position:fixed;inset:0;z-index:9999;background:#0d0d0c;display:flex;align-items:center;
+  justify-content:center;pointer-events:none;transition:opacity .24s ease}
+#jreveal.jr-out{opacity:0}
+#jreveal .jr-inner{display:flex;flex-direction:column;align-items:center;gap:22px}
+#jreveal svg{display:block;overflow:visible}
+#jreveal .jr-mark{height:132px;width:auto}
+#jreveal .jr-word{height:30px;width:auto;opacity:0}
+#jreveal .jr-mark path{transform-box:fill-box;transform-origin:center;opacity:0}
+@media (max-width:700px){
+  #jreveal .jr-mark{height:104px}
+  #jreveal .jr-word{height:26px}
+  #jreveal .jr-inner{gap:16px}
+}
+.jr-run .jr-p1{animation:jrFold .30s cubic-bezier(.2,.7,.2,1) 0s both}
+.jr-run .jr-p2{animation:jrFacet .24s ease-out .10s both}
+.jr-run .jr-p3{animation:jrFacet .24s ease-out .16s both}
+.jr-run .jr-p4{animation:jrDot .22s ease-out .22s both}
+.jr-run .jr-word{animation:jrWord .34s cubic-bezier(.2,.7,.2,1) .20s both}
+@keyframes jrFold{from{opacity:0;transform:scaleY(.35)}to{opacity:1;transform:scaleY(1)}}
+@keyframes jrFacet{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes jrDot{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jrWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  #jreveal .jr-mark path,#jreveal .jr-word{animation:none;opacity:1;transform:none}
+  #jreveal{transition:opacity .2s linear}
+}
 </style>
 </head>
 <body>
+<script>
+(function () {
+  try {
+    if (sessionStorage.getItem('janch-reveal') === '1') return;
+    sessionStorage.setItem('janch-reveal', '1');
+  } catch (e) {}
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = document.createElement('div');
+  d.id = 'jreveal';
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<div class="jr-inner">' +
+    '<svg class="jr-mark" viewBox="0 0 633 1002" role="presentation"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z" class="jr-p1" /><path fill="#DC3801" d="M128 67L195 0L313 126Z" class="jr-p2" /><path fill="#DC3801" d="M553 110L633 190L503 316Z" class="jr-p3" /><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z" class="jr-p4" /></svg>' +
+    '<svg class="jr-word" viewBox="33.7 9.4 51.8 18.2" role="presentation"><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg>' +
+    '</div>';
+  (document.body || document.documentElement).insertBefore(d, document.body.firstChild);
+  if (!reduce) d.classList.add('jr-run');
+  var out = reduce ? 260 : 640, gone = reduce ? 480 : 900;
+  setTimeout(function () { d.classList.add('jr-out'); }, out);
+  setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, gone);
+})();
+</script>
+
 
 <header id="siteHeader">
   <div class="wrap bar">
