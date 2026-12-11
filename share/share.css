@@ -5,12 +5,14 @@
   --line-soft: rgba(244,243,238,.09);
   --bg: #0d0d0c;
   --card: #131312;
-  --accent: #c9f24d;
-  --ok-bg: rgba(126,226,161,.14); --ok-fg: #86e5a8;
-  --hi-bg: rgba(255,185,138,.16); --hi-fg: #ffc39b;
-  --lo-bg: rgba(255,209,138,.16); --lo-fg: #ffd79b;
+  --accent: #FF5532;
+  /* same flag language as the app: filled vermilion is high, an outline is low,
+     normal and check stay neutral so vermilion is the only accent */
+  --ok-bg: rgba(244,243,238,.07); --ok-fg: #f4f3ee;
+  --hi-bg: #FF5532; --hi-fg: #0d0d0c;
+  --lo-bg: rgba(255,85,50,.12); --lo-fg: #ffb39b;
   --un-bg: rgba(244,243,238,.10); --un-fg: #b9b7af;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --mono: inherit; /* labels use the page sans, same as the site */
 }
 
 * { box-sizing: border-box; }
@@ -34,8 +36,8 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .logo {
-  width: 10px; height: 10px; border-radius: 0;
-  background: var(--accent);
+  width: 13px; height: 21px;
+  background: url(mark.svg) center / contain no-repeat;
   display: inline-block;
 }
 .wordmark { font-weight: 600; font-size: 19px; letter-spacing: -0.02em; }
@@ -44,7 +46,7 @@ body {
 .print {
   border: 1px solid var(--line); background: transparent; color: var(--ink);
   padding: 9px 14px; border-radius: 0; cursor: pointer;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .11em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0;
 }
 .print:hover { background: var(--accent); color: #0d0d0c; border-color: var(--accent); }
 
@@ -60,7 +62,7 @@ body {
 .meta { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; }
 .dot { color: #b9c4cd; padding: 0 2px; }
 .tag {
-  font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.11em;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0;
   color: var(--accent); background: transparent; border: 1px solid var(--line);
   padding: 4px 8px; border-radius: 0; white-space: nowrap;
 }
@@ -68,8 +70,8 @@ body {
 
 table.values { width: 100%; border-collapse: collapse; margin-top: 16px; }
 table.values th {
-  text-align: left; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
-  letter-spacing: 0.11em; color: var(--ink-soft); font-weight: 400;
+  text-align: left; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: 0; color: var(--ink-soft); font-weight: 400;
   padding: 0 10px 10px 0; border-bottom: 1px solid var(--line);
 }
 table.values td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -82,13 +84,12 @@ table.values .ref { color: var(--ink-soft); font-size: 14px; white-space: nowrap
 table.values.compact td { padding: 9px 10px 9px 0; }
 
 .chip {
-  display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em;
-  text-transform: uppercase; padding: 3px 8px; border-radius: 0;
+  display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; padding: 3px 8px; border-radius: 0;
   border: 1px solid transparent; white-space: nowrap;
 }
-.chip.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: rgba(126,226,161,.35); }
-.chip.hi { background: var(--hi-bg); color: var(--hi-fg); border-color: rgba(255,185,138,.4); }
-.chip.lo { background: var(--lo-bg); color: var(--lo-fg); border-color: rgba(255,209,138,.4); }
+.chip.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--line); }
+.chip.hi { background: var(--hi-bg); color: var(--hi-fg); border-color: var(--hi-bg); }
+.chip.lo { background: var(--lo-bg); color: var(--lo-fg); border-color: rgba(255,85,50,.45); }
 .chip.un { background: var(--un-bg); color: var(--un-fg); border-color: var(--line); }
 
 .questions { margin: 0; padding-left: 20px; }
