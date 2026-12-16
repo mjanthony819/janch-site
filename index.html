@@ -97,9 +97,10 @@ header.scrolled nav a:after{bottom:20px}
 .burger[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
 .burger[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
 .mobile-panel{position:fixed;top:64px;left:0;right:0;background:#0d0d0c;border-top:1px solid var(--rule);
-  border-bottom:1px solid var(--rule);transform:translateY(-6px);opacity:0;pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease;display:none}
-.mobile-panel.open{opacity:1;transform:none;pointer-events:auto}
+  border-bottom:1px solid var(--rule);transform:translateY(-6px);opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;display:none}
+.mobile-panel.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;
+  transition:opacity .2s ease,transform .2s ease,visibility 0s}
 .mobile-panel a{display:block;padding:15px 24px;border-bottom:1px solid var(--rule-soft);color:#f4f3ee;font-size:16px}
 .mobile-panel a:last-child{border-bottom:0}
 @media (max-width:900px){
