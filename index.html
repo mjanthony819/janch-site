@@ -12,6 +12,34 @@
 <link rel="apple-touch-icon" sizes="180x180" href="6-apple-touch-icon-v2.png?v=2">
 <link rel="manifest" href="9-manifest-v2.webmanifest?v=2">
 <meta name="theme-color" content="#0d0d0c">
+<script>
+/* motion gate: the reveal styles only apply once this class is set, so a failed
+   or blocked script leaves every element visible at rest. */
+(function(){
+  try{
+    var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if(!mq||!mq.matches) return;
+    if(!('IntersectionObserver' in window)) return;
+    var root=document.documentElement;
+    root.classList.add('rv-on');
+    document.addEventListener('DOMContentLoaded',function(){
+      try{
+        var els=document.querySelectorAll('[data-rv]');
+        if(!els.length) return;
+        var io=new IntersectionObserver(function(list){
+          for(var i=0;i<list.length;i++){
+            if(list[i].isIntersecting){
+              list[i].target.classList.add('rv-in');
+              io.unobserve(list[i].target);
+            }
+          }
+        },{rootMargin:'0px 0px -6% 0px',threshold:0.15});
+        for(var j=0;j<els.length;j++) io.observe(els[j]);
+      }catch(e){ root.classList.remove('rv-on'); }
+    });
+  }catch(e){}
+})();
+</script>
 <meta name="description" content="Janch reads a photo of a lab report and explains every value in English, Telugu or Hindi, with the questions to ask your doctor. No diagnosis.">
 <style>
 :root{
@@ -229,6 +257,30 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   section{padding:56px 0}
 }
 
+/* ---- focus ring (keyboard only, in the palette) ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card-media:focus-visible,video:focus-visible{outline-offset:2px}
+
+/* ---- motion: text reveal on scroll, lift on the card shapes ---- */
+@media (prefers-reduced-motion: no-preference){
+  .rv-on [data-rv]{opacity:0;transform:translate3d(0,14px,0);
+    transition:opacity .62s cubic-bezier(.22,.61,.36,1),transform .62s cubic-bezier(.22,.61,.36,1)}
+  .rv-on [data-rv].rv-in{opacity:1;transform:none}
+
+  /* header mark picks up where the load reveal leaves off, once per session */
+  .mark-in header .brand svg{animation:markIn .52s cubic-bezier(.22,.61,.36,1) both}
+
+  @media (hover:hover){
+    .hero-card{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+    .hero-card:hover{transform:translate3d(0,-6px,0)}
+    .card-media{transition:border-color .3s ease}
+    .hero-card:hover .card-media{border-color:rgba(244,243,238,.34)}
+    .vals div{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+    .vals div:hover{transform:translate3d(4px,0,0)}
+  }
+}
+@keyframes markIn{from{opacity:0;transform:translateY(-5px) scale(.96)}to{opacity:1;transform:none}}
+
 /* ---- logo reveal (runs once per session, ~0.9s) ---- */
 #jreveal{position:fixed;inset:0;z-index:9999;background:#0d0d0c;display:flex;align-items:center;
   justify-content:center;pointer-events:none;transition:opacity .24s ease}
@@ -277,6 +329,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   if (!reduce) d.classList.add('jr-run');
   var out = reduce ? 260 : 640, gone = reduce ? 480 : 900;
   setTimeout(function () { d.classList.add('jr-out'); }, out);
+  setTimeout(function () { document.documentElement.classList.add('mark-in'); }, out);
   setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, gone);
 })();
 </script>
@@ -347,7 +400,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section id="how">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-rv>
       <p class="eyebrow mono">02 — One app, two halves</p>
       <h2>Reading happens on your laptop.<br>The rest is optional.</h2>
       <p class="lede">The model is yours. Accounts, saved reports and doctor links are there if you want them, and the reading works without any of it.</p>
@@ -381,7 +434,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-rv>
       <p class="eyebrow mono">03 — Where it draws the line</p>
       <h2>Three things Janch will not do.</h2>
     </div>
@@ -404,13 +457,13 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-rv>
       <p class="eyebrow mono">04 — What you actually see</p>
       <h2>Every value, against the printed range.</h2>
     </div>
 
     <div class="feature solo">
-      <div>
+      <div data-rv>
         <p class="kicker mono">01 — The summary</p>
         <h3>A paragraph, not a wall of numbers.</h3>
         <p>What the report is, which numbers are off, and what that usually means, in the language you picked.</p>
@@ -418,7 +471,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     </div>
 
     <div class="feature wide">
-      <div>
+      <div data-rv>
         <p class="kicker mono">02 — The values</p>
         <h3>High, low or normal, with the range it came from.</h3>
         <p>Each row keeps the value, the unit and the range printed on the paper, plus one plain sentence about what that value does in the body.</p>
@@ -431,7 +484,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     </div>
 
     <div class="feature solo">
-      <div>
+      <div data-rv>
         <p class="kicker mono">03 — The questions</p>
         <h3>Three to five things worth asking.</h3>
         <p>Written for a short consultation, in your language, so the appointment starts with the right question instead of the first one you think of.</p>
@@ -439,7 +492,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     </div>
 
     <div class="feature">
-      <div>
+      <div data-rv>
         <p class="kicker mono">04 — Listen</p>
         <h3>Read aloud, offline.</h3>
         <p>The phone's own text-to-speech reads the summary, the flagged values and the questions. No audio leaves the device, and it works with no connection.</p>
@@ -455,7 +508,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section id="doctor">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-rv>
       <p class="eyebrow mono">05 — Hand it to a doctor</p>
       <h2>A link and a PIN. Nothing to install.</h2>
       <p class="lede">The doctor's browser opens a read-only page: the summary, every value with its chip, the questions, and the date the link dies.</p>
@@ -482,7 +535,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section class="invert" id="data">
   <div class="wrap">
-    <div class="sec-head" style="max-width:900px">
+    <div class="sec-head" data-rv style="max-width:900px">
       <p class="eyebrow mono">06 — Where your data goes</p>
       <h2>The database cannot read your report unless you are the one asking.</h2>
       <p class="lede">Row level security is on for every table, and the public key has no grant on any of them. The only door a doctor's browser can knock on is one function that checks the token, the PIN, the expiry and the view count first.</p>
@@ -497,7 +550,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
 
 <section id="limits">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head" data-rv>
       <p class="eyebrow mono">07 — What it costs</p>
       <h2>Free while it is a student project.</h2>
       <p class="lede">There is no pricing page to hide behind. Here is the honest shape of it.</p>
