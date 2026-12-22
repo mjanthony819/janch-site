@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent:#b6e84a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundCue — see the sounds around you (design preview)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080a">
+<meta name="description" content="SoundCue listens through your microphone and turns a knock, a cry or a siren into a visual alert, with the confidence behind it. Everything happens on this device.">
+<link rel="icon" href="/janch-site/1-favicon-v2.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="SoundCue">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="1.6" fill="#f3f2f0"/>
+        <path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8" stroke="#f3f2f0" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" stroke="#f3f2f0" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#limits">Limits</a>
+      <a href="#cost">What it costs</a>
+    </nav>
+    <div class="right">
+      <a class="signin" href="https://github.com/mjanthony819/soundcue">GitHub</a>
+      <a class="btn btn-solid btn-sm" href="https://mjanthony819.github.io/soundcue/">Open SoundCue</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="pill pill-accent">IdeaLab Hacks entry</span>
+          <span class="pill">Runs in the browser</span>
+        </div>
+        <h1>
+          <span class="ln">See the sounds</span>
+          <span class="ln dim">around you.</span>
+        </h1>
+      </div>
+      <p class="hero-note">A visual aid for Deaf and hard-of-hearing people</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="https://mjanthony819.github.io/soundcue/">Open SoundCue</a>
+      <a class="btn btn-line" href="#how">How it works</a>
+      <div class="hero-facts">
+        <span>No account</span>
+        <span>No telemetry</span>
+        <span>Nothing uploaded</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-hidden="true">
+  <canvas id="band" data-pal="soundcue"></canvas>
+  <div class="wrap band-cap">
+    <span>Design preview</span>
+    <span>Live page: mjanthony819.github.io/janch-site/preview</span>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v"><span data-count="79866">79,866</span></div><div class="k">Parameters, running in the browser</div></div>
+    <div class="stat"><div class="v">10</div><div class="k">Everyday alert sounds, ESC-50</div></div>
+    <div class="stat"><div class="v"><span data-count="93.75" data-dec="2" data-suf="%">93.75%</span></div><div class="k">Accuracy on 80 held-out clips</div></div>
+    <div class="stat"><div class="v">0</div><div class="k">Bytes of audio uploaded</div></div>
+  </div>
+</div>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="label" data-rv>01 — How it works</p>
+    <h2 data-rv>A microphone in.<span class="dim">A picture out.</span></h2>
+    <p class="lede" data-rv>A small network listens through your microphone and turns a knock, a cry, a siren into a visual alert, with the confidence behind it. No server, no account, no upload — the audio never leaves the tab it was captured in.</p>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3>The microphone</h3>
+        <div class="body">
+          <p>Four seconds of sound, every two seconds. It keeps a rolling window and classifies it, so a sound that starts in the middle of a window still lands.</p>
+          <ul class="list">
+            <li>The top three classes, with the probability behind each</li>
+            <li>Below 0.55 confidence it says unsure instead of guessing</li>
+            <li>The same sound inside ten seconds merges into one event</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row" data-rv>
+        <h3>The model</h3>
+        <div class="body">
+          <p>79,866 parameters, written out as JavaScript. A four-block convolutional network trained in PyTorch, re-implemented by hand for the browser: FFT, mel filterbank, convolution, pooling, softmax.</p>
+          <ul class="list">
+            <li>Trained on ESC-50: ten alert classes, 400 clips</li>
+            <li>The browser version matches PyTorch to 3.8×10⁻⁷</li>
+            <li>Offline once the page has loaded</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="limits">
+  <div class="wrap">
+    <p class="label" data-rv>02 — Where it draws the line</p>
+    <h2 data-rv>Three things SoundCue<span class="dim">will not do.</span></h2>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3><span class="num">01</span>It will not guess.</h3>
+        <div class="body"><p>Under the threshold it abstains and says it is unsure. A false alert teaches you to ignore the real one.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">02</span>It will not cover an emergency.</h3>
+        <div class="body"><p>An awareness aid, not a safety device. Not for smoke or CO alarms, medical monitoring, or anything where a missed sound could hurt someone.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">03</span>It will not send your audio anywhere.</h3>
+        <div class="body"><p>No server, no account, no telemetry. The microphone stream is processed in the page and never uploaded.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <div class="wrap">
+    <p class="label" data-rv>03 — What you get back</p>
+    <h2 data-rv>A timeline you<span class="dim">can read at a glance.</span></h2>
+    <p class="lede" data-rv>Not a stream of raw detections. Each event carries the sound, how sure the model was, and how urgent you decided it is.</p>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3>An event timeline</h3>
+        <div class="body"><p>Every detection lands as a row with the class, the confidence and the time. The same sound inside ten seconds merges into one event.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3>Urgency tiers you set</h3>
+        <div class="body"><p>Ten classes, each with a starting tier you can change for your own home: high, medium, low, or off entirely.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3>The confidence, always visible</h3>
+        <div class="body"><p>A 0.56 and a 0.98 never look the same. The number that produced the alert is printed on it.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3>A screen flash for the loud ones</h3>
+        <div class="body"><p>High-tier alerts flash the page, which is the part that works when you are not looking at the tab.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3>A log you can take with you</h3>
+        <div class="body"><p>Export the timeline as CSV, or clear it. Nothing is stored anywhere but the page.</p></div>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="shot" data-rv>
+        <figure>
+          <img src="/janch-site/preview/sc-shot-listen.png" alt="The Listen screen, before a sound arrives." loading="lazy">
+          <figcaption>The Listen screen, before a sound arrives.</figcaption>
+        </figure>
+      </div>
+      <div class="shot" data-rv>
+        <figure>
+          <img src="/janch-site/preview/sc-shot-clips.png" alt="The clip library, one held-out recording per class." loading="lazy">
+          <figcaption>The clip library: ten held-out recordings, one per class, playable without a microphone.</figcaption>
+        </figure>
+      </div>
+      <div class="shot" data-rv>
+        <figure>
+          <img src="/janch-site/preview/sc-shot-evidence.png" alt="The Evidence screen in the app." loading="lazy">
+          <figcaption>soundcue · evidence, fold-5 test split. The Evidence screen, as it appears in the app.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="evidence">
+  <div class="wrap">
+    <p class="label" data-rv>04 — The evidence, read honestly</p>
+    <h2 data-rv>Measured, then<span class="dim">re-measured.</span></h2>
+    <p class="lede" data-rv>Every number is a re-run of the shipped weights on the official test split, because the original training logs and checkpoints were lost.</p>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3><span class="num">01</span>The split</h3>
+        <div class="body"><p>ESC-50, ten alert-relevant classes, 400 clips. Folds 1–3 train, fold 4 validates, fold 5 tests. No clip overlaps a fold.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">02</span>The caveat</h3>
+        <div class="body"><p>Fold 5 was held out from training, but its clips were inspected during development. Read 93.75% as a development-exposed benchmark, not pristine validation.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">03</span>What it does not prove</h3>
+        <div class="body"><p>Ten clean, single-event recordings. It is not evidence of reliable performance in a real home, where sounds overlap, echo and arrive through walls.</p></div>
+      </div>
+    </div>
+    <p class="lede" data-rv style="margin-top:30px"><a href="https://mjanthony819.github.io/soundcue/" style="border-bottom:1px solid var(--rule)">See the evaluation in the app</a> — per-class precision and recall, the confusion matrix and all five errors are in the app, not hidden in a README.</p>
+  </div>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <p class="label" data-rv>05 — Limits, privacy, honest scope</p>
+    <h2 data-rv>Audio is processed on this device<span class="dim">and never leaves it.</span></h2>
+    <p class="lede" data-rv>That is the whole privacy model. There is nothing to opt out of, because nothing is sent.</p>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3><span class="num">01</span>Not a safety device</h3>
+        <div class="body"><p>An awareness aid and a research prototype. Do not rely on it for emergencies, smoke or CO alarms, or medical monitoring.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">02</span>Not a home validation</h3>
+        <div class="body"><p>80 clean test clips of ten classes. Overlapping sounds, echo and distance pull accuracy down, and the noise slider in the app shows that happening live.</p></div>
+      </div>
+      <div class="row" data-rv>
+        <h3><span class="num">03</span>Not a commercial licence</h3>
+        <div class="body"><p>The app code is MIT. The weights and demo clips inherit ESC-50's CC BY-NC 3.0, so this stays a non-commercial prototype.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <p class="label" data-rv>06 — What it costs</p>
+    <h2 data-rv>Free to use,<span class="dim">open to read.</span></h2>
+    <p class="lede" data-rv>No pricing page, no account, no upsell. Here is the honest shape of it.</p>
+    <div class="rows">
+      <div class="row" data-rv>
+        <h3>Free, in the browser</h3>
+        <div class="body">
+          <p>The model is 79,866 parameters, so it runs on the device you already own. No API, no key, no per-minute billing.</p>
+          <ul class="list">
+            <li>No account, no sign-up, no email</li>
+            <li>Works offline once the page has loaded</li>
+            <li>Chrome, Edge or Firefox, on HTTPS or localhost</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row" data-rv>
+        <h3>MIT, for the app code</h3>
+        <div class="body">
+          <p>The code is open. The weights carry ESC-50's non-commercial licence, so it is a prototype you can read and run, not a product you can sell.</p>
+          <ul class="list">
+            <li>Source, weights and evaluation scripts on GitHub</li>
+            <li>Demo clips credited per file</li>
+            <li>Built solo for IdeaLab Hacks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="try">
+  <div class="wrap">
+    <h2 data-rv>Try it on a clip.<span class="dim">No microphone needed.</span></h2>
+    <div class="acts" data-rv>
+      <a class="btn btn-solid" href="https://mjanthony819.github.io/soundcue/">Open SoundCue</a>
+      <a class="btn btn-line" href="#evidence">Read the evidence</a>
+    </div>
+    <p class="lede" data-rv style="margin-top:26px">Ten held-out clips, no microphone needed. Chrome, Edge or Firefox.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="1.6" fill="#f3f2f0"/>
+          <path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8" stroke="#f3f2f0" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" stroke="#f3f2f0" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span>SoundCue</span>
+      </div>
+      <div class="fcol">
+        <h4>The app</h4>
+        <a href="https://mjanthony819.github.io/soundcue/">mjanthony819.github.io/soundcue</a>
+        <a href="https://github.com/mjanthony819/soundcue">Source on GitHub</a>
+        <a href="#how">Model: 79,866-parameter CNN</a>
+      </div>
+      <div class="fcol">
+        <h4>Read next</h4>
+        <a href="#how">How it works</a>
+        <a href="#evidence">The evidence</a>
+        <a href="#privacy">Limits and privacy</a>
+      </div>
+    </div>
+    <p class="legal">A visual sound-awareness companion, built as an accessibility aid for Deaf and hard-of-hearing people. SoundCue is an awareness aid, not a safety device. It was evaluated on 80 clean test clips of 10 sound classes, not in real homes. Built by M J Anthony, a dual degree student.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.17/dist/motion.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/shifty@3.0.9/dist/shifty.min.js"></script>
+<script src="../kit.js"></script>
+</body>
+</html>
