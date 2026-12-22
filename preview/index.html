@@ -89,25 +89,35 @@ nav a:hover{color:#f4f3ee}
 .mpanel.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s}
 .mpanel a{display:block;padding:15px 24px;border-bottom:1px solid var(--line-soft);font-size:16px}
 
-/* hero */
-.hero{position:relative;padding:170px 0 0;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(110% 80% at 78% 12%,rgba(255,85,50,.15) 0%,rgba(255,85,50,.045) 36%,rgba(11,11,10,0) 64%)}
-.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(90% 60% at 8% 0%,rgba(244,243,238,.05) 0%,rgba(11,11,10,0) 55%)}
+/* hero — full-bleed photo, headline centred on it, proof strip on its bottom edge */
+.hero{position:relative;min-height:min(94vh,880px);display:flex;flex-direction:column;
+  overflow:hidden;isolation:isolate;background:#07080a}
+.hero-photo{position:absolute;inset:0;z-index:-2}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 44%}
+.hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,8,10,.86) 0%,rgba(7,8,10,.40) 11%,rgba(7,8,10,.10) 26%,rgba(7,8,10,0) 42%),
+    radial-gradient(62% 44% at 50% 36%,rgba(7,8,10,.38) 0%,rgba(7,8,10,.10) 62%,rgba(7,8,10,0) 82%),
+    linear-gradient(180deg,rgba(11,11,10,0) 56%,rgba(11,11,10,.52) 79%,rgba(11,11,10,.93) 92%,#0b0b0a 100%)}
 .hero .wrap{position:relative;z-index:1}
-.hero-inner{max-width:1000px;margin:0 auto;text-align:center}
-.hero h1{max-width:19ch;margin:26px auto 0;color:#fbfaf6}
-.hero-sub{margin:28px auto 0;max-width:56ch;color:rgba(244,243,238,.72);font-size:18px;line-height:1.6}
+.hero-body{flex:1 1 auto;display:flex;align-items:center;padding-top:150px;padding-bottom:66px}
+.hero-inner{max-width:1000px;margin:0 auto;text-align:center;width:100%}
+.hero h1{max-width:19ch;margin:26px auto 0;color:#fff;text-shadow:0 2px 46px rgba(0,0,0,.5)}
+.hero .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 18px rgba(0,0,0,.65)}
+.hero-sub{margin:28px auto 0;max-width:56ch;color:rgba(255,255,255,.76);font-size:18px;line-height:1.6;
+  text-shadow:0 1px 26px rgba(0,0,0,.6)}
 .hero-cta{display:flex;justify-content:center;gap:12px;margin-top:38px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);margin-top:74px}
-.facts span{padding:22px 18px;text-align:center;font-size:13.5px;color:var(--ink-3);letter-spacing:-.005em}
-.facts span+span{border-left:1px solid var(--line)}
-.facts b{color:var(--ink);font-weight:600}
+.hero-cta .btn-ghost{border-color:rgba(255,255,255,.52);color:#fff;background:rgba(11,11,10,.16)}
+.hero-cta .btn-ghost:hover{border-color:#fff;background:rgba(11,11,10,.34)}
+.hero-cta .btn-ghost .arw{background:rgba(255,255,255,.12)}
+.hero-facts{position:relative;z-index:1;flex:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(244,243,238,.24)}
+.facts span{padding:24px 18px;text-align:center;font-size:13.5px;color:rgba(244,243,238,.62);letter-spacing:-.005em}
+.facts span+span{border-left:1px solid rgba(244,243,238,.16)}
+.facts b{color:#fff;font-weight:600}
 
 /* product stage */
-.stage{max-width:1140px;margin:0 auto;padding:0 40px 0}
+.stage{max-width:1140px;margin:74px auto 0;padding:0 40px 0}
 .stage-inner{border:1px solid var(--line);background:var(--band);padding:20px}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .shot{background:#050505;border:1px solid var(--line-soft);overflow:hidden;min-width:0}
@@ -239,13 +249,21 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .hero{padding-top:126px}
+  .hero{min-height:660px}
+  .hero-photo img{object-position:center 34%}
+  .hero-body{padding-top:128px;padding-bottom:52px}
+  .hero-sub{font-size:16.5px;line-height:1.58}
+  .hero-scrim{background:
+    linear-gradient(180deg,rgba(7,8,10,.88) 0%,rgba(7,8,10,.42) 12%,rgba(7,8,10,.12) 28%,rgba(7,8,10,0) 44%),
+    radial-gradient(90% 40% at 50% 42%,rgba(7,8,10,.40) 0%,rgba(7,8,10,.12) 62%,rgba(7,8,10,0) 84%),
+    linear-gradient(180deg,rgba(11,11,10,0) 52%,rgba(11,11,10,.58) 78%,rgba(11,11,10,.95) 92%,#0b0b0a 100%)}
   h1{font-size:clamp(40px,10.4vw,60px)}
   h2{font-size:clamp(30px,8.4vw,44px)}
   .sec{padding:82px 0}
   .facts{grid-template-columns:1fr 1fr}
+  .facts span{padding:18px 12px;font-size:12.5px}
   .facts span:nth-child(3){border-left:0}
-  .facts span:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts span:nth-child(n+3){border-top:1px solid rgba(244,243,238,.16)}
   .stage-inner{padding:12px}
   .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     padding-bottom:4px;scrollbar-width:none}
@@ -336,7 +354,14 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
 </header>
 
 <div class="hero" id="top">
-  <div class="wrap">
+  <div class="hero-photo" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="hero-photo-m.jpg">
+      <img src="hero-photo.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-body">
     <div class="hero-inner">
       <p class="eyebrow">Free while it is a student project</p>
       <h1>Your lab report,<br>in plain words.</h1>
@@ -350,14 +375,20 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
         </a>
       </div>
     </div>
-    <div class="facts">
-      <span><b>MedGemma 4B</b>, on your own laptop</span>
-      <span><b>English · తెలుగు · हिन्दी</b></span>
-      <span><b>No diagnosis</b>, ever</span>
-      <span><b>Nothing</b> leaves your network</span>
+  </div>
+  <div class="hero-facts">
+    <div class="wrap">
+      <div class="facts">
+        <span><b>MedGemma 4B</b>, on your own laptop</span>
+        <span><b>English · తెలుగు · हिन्दी</b></span>
+        <span><b>No diagnosis</b>, ever</span>
+        <span><b>Nothing</b> leaves your network</span>
+      </div>
     </div>
   </div>
-  <div class="stage">
+</div>
+
+<div class="stage">
     <div class="stage-inner" data-rv>
       <div class="shots">
         <div class="shot"><img src="../shots/summary.png" width="640" height="1385" alt="Top of the Janch result screen: the summary paragraph in the chosen language, then the first values." loading="lazy"></div>
@@ -369,7 +400,6 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
         <span>Values, ranges and readings are sample data</span>
       </div>
     </div>
-  </div>
 </div>
 
 <section class="sec sec-line" id="how">
