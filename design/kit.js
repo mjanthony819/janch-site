@@ -37,7 +37,14 @@
       /* deep moss -> lime -> chartreuse -> pale (SoundCue) */
       soundcue: [[5, 8, 5], [18, 40, 14], [72, 132, 44], [150, 206, 74], [214, 240, 150], [244, 250, 232]]
     };
+    /* the reference band is iridescent: warm in one stretch, cool in the next.
+       two palettes blended by a slow wave gives that, without a video asset. */
+    var PAL2 = {
+      janch: [[5, 5, 9], [14, 12, 26], [46, 32, 86], [96, 64, 160], [162, 142, 212], [238, 238, 246]],
+      soundcue: [[5, 8, 9], [10, 26, 30], [24, 76, 84], [60, 150, 150], [152, 214, 206], [238, 250, 248]]
+    };
     var pal = PAL[cv.dataset.pal] || PAL.janch;
+    var pal2 = PAL2[cv.dataset.pal] || PAL2.janch;
 
     var LOW_W = 300, LOW_H = 110;
     var off = document.createElement('canvas');
@@ -64,11 +71,11 @@
       if (reduce) draw(0);
     }
 
-    function sample(t) {
+    function ramp(p, t) {
       t = t - Math.floor(t);
-      var x = t * (pal.length - 1);
-      var i = Math.min(pal.length - 2, Math.floor(x));
-      var f = x - i, a = pal[i], b = pal[i + 1];
+      var x = t * (p.length - 1);
+      var i = Math.min(p.length - 2, Math.floor(x));
+      var f = x - i, a = p[i], b = p[i + 1];
       return [
         a[0] + (b[0] - a[0]) * f,
         a[1] + (b[1] - a[1]) * f,
@@ -90,17 +97,23 @@
              colour flows through the column gaps instead of repeating */
           var w = 0.62 * Math.sin(u * 3.6 + t * 0.26)
                 + 0.40 * Math.sin(v * 2.4 - t * 0.32 + u * 2.0)
-                + 0.22 * Math.sin((u * 2.4 - v * 1.6) + t * 0.44)
-                + 0.09 * Math.sin(ph + v * 5.0);
+                + 0.22 * Math.sin((u * 2.4 - v * 1.6) + t * 0.44);
 
-          var s = v * 1.22 + w * 0.46 + 0.05 * col.p
-                + 0.04 * Math.sin(u * 6.0 + t * 0.18);
+          var s = v * 2.05 + w * 0.50 + 0.05 * Math.sin(u * 6.0 + t * 0.18);
 
-          /* one soft specular ribbon riding the warp */
-          var spec = Math.pow(Math.max(0, Math.sin((s * 1.7 + 0.18) * 3.14159)), 8);
+          /* soft specular ribbons riding the warp */
+          var spec = Math.pow(Math.max(0, Math.sin((s * 1.5 + 0.18) * 3.14159)), 9);
 
-          var rgb = sample(s);
-          var lift = spec * 40 + 3;
+          var warm = ramp(pal, s), cool = ramp(pal2, s + 0.18);
+          var k = 0.5 + 0.5 * Math.sin(u * 2.4 + t * 0.16);
+          k = k * k * (3 - 2 * k) * 0.62;
+
+          var rgb = [
+            warm[0] * (1 - k) + cool[0] * k,
+            warm[1] * (1 - k) + cool[1] * k,
+            warm[2] * (1 - k) + cool[2] * k
+          ];
+          var lift = spec * (34 + 10 * Math.sin(col.p * 6.2832)) + 3;
           px[o++] = Math.min(255, rgb[0] + lift);
           px[o++] = Math.min(255, rgb[1] + lift);
           px[o++] = Math.min(255, rgb[2] + lift);
