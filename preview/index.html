@@ -3,29 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Janch — your lab report, in plain words (preview)</title>
+<title>SoundCue — see the sounds around you (preview)</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="../1-favicon-v2.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../2-favicon-32-v2.png?v=2">
-<link rel="icon" type="image/svg+xml" href="../5-favicon-v2.svg?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="../6-apple-touch-icon-v2.png?v=2">
-<meta name="theme-color" content="#0b0b0a">
-<meta name="description" content="Janch reads a photo of a lab report and explains every value in English, Telugu or Hindi, with the questions to ask your doctor. No diagnosis.">
+<meta name="theme-color" content="#0b0e0e">
+<meta name="description" content="SoundCue listens through your microphone and turns everyday alert sounds into visual alerts, with a small CNN running entirely in the browser. No account, no upload.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#FF5532;
-  --bg:#0b0b0a;
-  --band:#0f0f0e;
-  --ink:#f4f3ee;
-  --ink-2:#a5a39b;
-  --ink-3:#75736c;
-  --line:rgba(244,243,238,.15);
-  --line-soft:rgba(244,243,238,.07);
+  --accent:#b9e62f;
+  --bg:#0b0e0e;
+  --band:#111515;
+  --ink:#e9efe9;
+  --ink-2:#9aa8a0;
+  --ink-3:#6d7a73;
+  --line:rgba(233,239,233,.14);
+  --line-soft:rgba(233,239,233,.06);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --max:1200px;
 }
 *{box-sizing:border-box}
@@ -54,7 +50,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background-colo
 header.scrolled{background:rgba(11,11,10,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .bar{display:flex;align-items:center;gap:32px;height:86px;transition:height .25s ease}
 header.scrolled .bar{height:68px}
-.brand{display:flex;align-items:center;color:#f4f3ee;flex:none}
+.brand{display:flex;align-items:center;color:#e9efe9;flex:none;font-family:var(--sans);
+  font-size:19px;font-weight:600;letter-spacing:-.025em}
+.brand i{font-style:normal;color:var(--accent)}
 .brand svg{display:block;height:30px;width:auto;transition:height .25s ease}
 header.scrolled .brand svg{height:26px}
 nav{display:flex;align-items:center;gap:2px;margin:0 auto}
@@ -70,9 +68,9 @@ nav a:hover{color:#f4f3ee}
   border-radius:3px;transition:background .16s ease,color .16s ease,border-color .16s ease;cursor:pointer;background:none}
 .btn .arw{width:34px;height:34px;display:grid;place-items:center;border-radius:2px;flex:none}
 .btn .arw svg{width:13px;height:13px}
-.btn-primary{background:var(--accent);color:#180a05;border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#0b0e0e;border-color:var(--accent)}
 .btn-primary .arw{background:rgba(11,11,10,.18)}
-.btn-primary:hover{background:#ff6a4c}
+.btn-primary:hover{background:#c9f24a}
 .btn-ghost{color:var(--ink);border-color:rgba(244,243,238,.28)}
 .btn-ghost .arw{background:rgba(244,243,238,.08)}
 .btn-ghost:hover{border-color:rgba(244,243,238,.55)}
@@ -96,9 +94,9 @@ nav a:hover{color:#f4f3ee}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 44%}
 .hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(7,8,10,.86) 0%,rgba(7,8,10,.40) 11%,rgba(7,8,10,.10) 26%,rgba(7,8,10,0) 42%),
-    radial-gradient(62% 44% at 50% 36%,rgba(7,8,10,.38) 0%,rgba(7,8,10,.10) 62%,rgba(7,8,10,0) 82%),
-    linear-gradient(180deg,rgba(11,11,10,0) 56%,rgba(11,11,10,.52) 79%,rgba(11,11,10,.93) 92%,#0b0b0a 100%)}
+    linear-gradient(180deg,rgba(7,9,9,.92) 0%,rgba(7,9,9,.44) 11%,rgba(7,9,9,.10) 26%,rgba(7,9,9,0) 42%),
+    radial-gradient(56% 48% at 50% 41%,rgba(7,9,9,.66) 0%,rgba(7,9,9,.30) 58%,rgba(7,9,9,0) 84%),
+    linear-gradient(180deg,rgba(11,14,14,0) 54%,rgba(11,14,14,.58) 78%,rgba(11,14,14,.95) 92%,#0b0e0e 100%)}
 .hero .wrap{position:relative;z-index:1}
 .hero-body{flex:1 1 auto;display:flex;align-items:center;padding-top:150px;padding-bottom:66px}
 .hero-inner{max-width:1000px;margin:0 auto;text-align:center;width:100%}
@@ -174,7 +172,7 @@ section{position:relative}
 .fitem h3{font-size:20px;font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
 .fitem p{margin-top:9px;color:var(--ink-2);font-size:15.5px}
 .frame{border:1px solid var(--line);background:var(--band);padding:14px;min-width:0}
-.frame img{display:block;width:100%;height:auto;border:1px solid var(--line-soft);aspect-ratio:3/3.25;object-fit:cover;object-position:center 24%}
+.frame img{display:block;width:100%;height:auto;border:1px solid var(--line-soft)}
 .fcap{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
 
 /* stats */
@@ -254,9 +252,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   .hero-body{padding-top:128px;padding-bottom:52px}
   .hero-sub{font-size:16.5px;line-height:1.58}
   .hero-scrim{background:
-    linear-gradient(180deg,rgba(7,8,10,.88) 0%,rgba(7,8,10,.42) 12%,rgba(7,8,10,.12) 28%,rgba(7,8,10,0) 44%),
-    radial-gradient(90% 40% at 50% 42%,rgba(7,8,10,.40) 0%,rgba(7,8,10,.12) 62%,rgba(7,8,10,0) 84%),
-    linear-gradient(180deg,rgba(11,11,10,0) 52%,rgba(11,11,10,.58) 78%,rgba(11,11,10,.95) 92%,#0b0b0a 100%)}
+    linear-gradient(180deg,rgba(7,9,9,.90) 0%,rgba(7,9,9,.46) 12%,rgba(7,9,9,.14) 28%,rgba(7,9,9,0) 44%),
+    radial-gradient(104% 44% at 50% 44%,rgba(7,9,9,.60) 0%,rgba(7,9,9,.24) 60%,rgba(7,9,9,0) 86%),
+    linear-gradient(180deg,rgba(11,14,14,0) 50%,rgba(11,14,14,.62) 76%,rgba(11,14,14,.96) 92%,#0b0e0e 100%)}
   h1{font-size:clamp(40px,10.4vw,60px)}
   h2{font-size:clamp(30px,8.4vw,44px)}
   .sec{padding:82px 0}
@@ -303,42 +301,19 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   #jreveal{transition:opacity .2s linear}
 }
 </style>
-</head>
-<body>
-<script>
-(function () {
-  try {
-    if (sessionStorage.getItem('janch-reveal') === '1') return;
-    sessionStorage.setItem('janch-reveal', '1');
-  } catch (e) {}
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var d = document.createElement('div');
-  d.id = 'jreveal';
-  d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<div class="jr-inner">' +
-    '<svg class="jr-mark" viewBox="0 0 633 1002" role="presentation"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z" class="jr-p1" /><path fill="#DC3801" d="M128 67L195 0L313 126Z" class="jr-p2" /><path fill="#DC3801" d="M553 110L633 190L503 316Z" class="jr-p3" /><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z" class="jr-p4" /></svg>' +
-    '<svg class="jr-word" viewBox="33.7 9.4 51.8 18.2" role="presentation"><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg>' +
-    '</div>';
-  (document.body || document.documentElement).insertBefore(d, document.body.firstChild);
-  if (!reduce) d.classList.add('jr-run');
-  var out = reduce ? 260 : 640, gone = reduce ? 480 : 900;
-  setTimeout(function () { d.classList.add('jr-out'); }, out);
-  setTimeout(function () { document.documentElement.classList.add('mark-in'); }, out);
-  setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, gone);
-})();
-</script>
+
 <header id="siteHeader">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Janch"><svg class="mark" viewBox="0 0 86.3 34" height="32" width="81.2" aria-hidden="true" focusable="false" role="img"><title>Janch</title><g transform="scale(0.03393214)"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z"/><path fill="#DC3801" d="M128 67L195 0L313 126Z"/><path fill="#DC3801" d="M553 110L633 190L503 316Z"/><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z"/></g><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
+    <a class="brand" href="#top" aria-label="SoundCue">SoundCue<i>.</i></a>
     <nav>
       <a href="#how">How it works</a>
-      <a href="#doctor">Doctor link</a>
-      <a href="#data">Your data</a>
+      <a href="#evidence">Evidence</a>
       <a href="#limits">Limits</a>
+      <a href="https://mjanthony819.github.io/soundcue/">The app</a>
     </nav>
     <div class="hdr-right">
-      <a class="signin" href="#get">Sign in</a>
-      <a class="btn btn-primary btn-sm" href="#get">Get the app
+      <a class="signin" href="https://github.com/mjanthony819/soundcue">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://mjanthony819.github.io/soundcue/">Open SoundCue
         <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -346,31 +321,28 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   </div>
   <div class="mpanel" id="mpanel">
     <a href="#how">How it works</a>
-    <a href="#doctor">Doctor link</a>
-    <a href="#data">Your data</a>
+    <a href="#evidence">Evidence</a>
     <a href="#limits">Limits</a>
-    <a href="#get">Sign in</a>
+    <a href="https://mjanthony819.github.io/soundcue/">The app</a>
+    <a href="https://github.com/mjanthony819/soundcue">GitHub</a>
   </div>
 </header>
 
 <div class="hero" id="top">
   <div class="hero-photo" aria-hidden="true">
-    <picture>
-      <source media="(max-width:760px)" srcset="hero-photo-m.jpg">
-      <img src="hero-photo.jpg" alt="" width="2400" height="1350" fetchpriority="high">
-    </picture>
+    <img src="hero-photo.jpg" alt="" width="2400" height="1350" fetchpriority="high">
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap hero-body">
     <div class="hero-inner">
-      <p class="eyebrow">Free while it is a student project</p>
-      <h1>Your lab report,<br>in plain words.</h1>
-      <p class="hero-sub">Photograph a page. Every value comes back with the range printed on it, a high, normal or low mark, and one sentence you can actually read. English, Telugu or Hindi.</p>
+      <p class="eyebrow">IdeaLab Hacks entry · runs in the browser</p>
+      <h1>See the sounds<br>around you.</h1>
+      <p class="hero-sub">A small network listens through your microphone and turns a knock, a cry, a siren into a visual alert, with the confidence behind it. Everything happens on this device.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#how">See how it works
+        <a class="btn btn-primary" href="https://mjanthony819.github.io/soundcue/">Open SoundCue
           <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="btn btn-ghost" href="#doctor">Open a doctor link
+        <a class="btn btn-ghost" href="#how">How it works
           <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
@@ -379,10 +351,10 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   <div class="hero-facts">
     <div class="wrap">
       <div class="facts">
-        <span><b>MedGemma 4B</b>, on your own laptop</span>
-        <span><b>English · తెలుగు · हिन्दी</b></span>
-        <span><b>No diagnosis</b>, ever</span>
-        <span><b>Nothing</b> leaves your network</span>
+        <span><b>79,866</b> parameters, in the browser</span>
+        <span><b>10</b> everyday alert sounds</span>
+        <span><b>93.75%</b> on 80 held-out clips</span>
+        <span><b>No account</b>, no telemetry</span>
       </div>
     </div>
   </div>
@@ -391,13 +363,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
 <div class="stage">
     <div class="stage-inner" data-rv>
       <div class="shots">
-        <div class="shot"><img src="../shots/summary.png" width="640" height="1385" alt="Top of the Janch result screen: the summary paragraph in the chosen language, then the first values." loading="lazy"></div>
-        <div class="shot"><img src="../shots/values.png" width="640" height="1385" alt="Each value with its printed range, a high or low mark, and one plain sentence." loading="lazy"></div>
-        <div class="shot"><img src="../shots/questions.png" width="640" height="1385" alt="The questions to ask the doctor, written in the chosen language." loading="lazy"></div>
+        <div class="shot"><img src="sc-shot-listen.png" width="780" height="1144" alt="The Listen screen: start listening, the alert threshold, the timeline and the CSV export." loading="lazy"></div>
+        <div class="shot"><img src="sc-shot-clips.png" width="780" height="1144" alt="The clip library: ten held-out ESC-50 test clips, one per sound class." loading="lazy"></div>
+        <div class="shot"><img src="sc-shot-evidence.png" width="780" height="1144" alt="The Evidence screen: headline results on the test split, then per-class precision and recall." loading="lazy"></div>
       </div>
       <div class="stage-cap">
-        <span>Screens from the app, on a synthetic sample report</span>
-        <span>Values, ranges and readings are sample data</span>
+        <span>Screens from the app, captured at 390 px wide</span>
+        <span>Numbers in Evidence are measured on the fold-5 test split</span>
       </div>
     </div>
 </div>
@@ -406,68 +378,64 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   <div class="wrap">
     <div class="sec-head center" data-rv>
       <p class="eyebrow">01 — How it works</p>
-      <h2 style="margin-top:22px">Reading happens on your laptop.<br>The rest is optional.</h2>
-      <p class="lede">The model is yours. Accounts, saved reports and doctor links are there if you want them, and the reading works without any of it.</p>
+      <h2 style="margin-top:22px">A microphone in.<br>A picture out.</h2>
+      <p class="lede">No server, no account, no upload. The audio never leaves the tab it was captured in.</p>
     </div>
     <div class="panel" data-rv>
       <div>
-        <p class="kicker">The phone</p>
-        <h3>Camera, language, the explanation, and Listen.</h3>
-        <p class="pcopy">Works as a guest with no account at all.</p>
+        <p class="kicker">The microphone</p>
+        <h3>Four seconds of sound, every two seconds.</h3>
+        <p class="pcopy">It keeps a rolling window and classifies it, so a sound that starts in the middle of a window still lands.</p>
         <ul class="rows">
-          <li>Photograph or pick a page</li>
-          <li>English, Telugu or Hindi, one tap to switch</li>
-          <li>Listen reads it aloud with the phone's own voice</li>
+          <li>The top three classes, with the probability behind each</li>
+          <li>Below 0.55 confidence it says unsure instead of guessing</li>
+          <li>The same sound inside ten seconds merges into one event</li>
         </ul>
-        <div class="vframe">
-          <video id="demo" poster="../site/media/2-poster-v2.jpg" playsinline muted loop preload="none">
-            <source src="../site/media/1-walkthrough-v2.mp4" type="video/mp4">
-          </video>
-          <button class="play" id="play" aria-label="Play the 31 second walkthrough">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          </button>
+        <div class="frame" style="margin-top:28px">
+          <img src="sc-shot-listen.png" width="780" height="1144" alt="The Listen screen with the alert threshold slider and the empty timeline." loading="lazy">
         </div>
-        <p class="vcap">31 seconds, recorded in the app on a synthetic sample report</p>
+        <p class="fcap">The Listen screen, before a sound arrives.</p>
       </div>
       <div>
-        <p class="kicker">The laptop</p>
-        <h3>MedGemma 4B, running locally.</h3>
-        <p class="pcopy">The photo goes from the phone to your own machine over your own Wi-Fi, and stops there.</p>
+        <p class="kicker">The model</p>
+        <h3>79,866 parameters, written out as JavaScript.</h3>
+        <p class="pcopy">A four-block convolutional network trained in PyTorch, re-implemented by hand for the browser: FFT, mel filterbank, convolution, pooling, softmax.</p>
         <ul class="rows">
-          <li>No cloud, no API key, no cost per scan</li>
-          <li>20 to 90 seconds on a CPU laptop</li>
-          <li>One command to pull the model</li>
-          <li>Telugu and Hindi review is still a pilot</li>
+          <li>Trained on ESC-50: ten alert classes, 400 clips</li>
+          <li>The browser version matches PyTorch to 3.8×10⁻⁷</li>
+          <li>Offline once the page has loaded</li>
         </ul>
-        <a class="tlink" href="#get">Set up the model
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p style="margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px;max-width:40ch">
-          What it needs: Ollama on the laptop, the app on the phone, and both on the same Wi-Fi.</p>
+        <a class="tlink" href="https://mjanthony819.github.io/soundcue/">Open the app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p style="margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px;max-width:42ch">
+          What it needs: Chrome, Edge or Firefox on HTTPS, and permission for the microphone. The clip library works without one.</p>
       </div>
     </div>
   </div>
 </section>
+
 <section class="sec sec-line">
   <div class="wrap">
     <div class="sec-head" data-rv>
       <p class="eyebrow">02 — Where it draws the line</p>
-      <h2 style="margin-top:22px">Three things Janch<br>will not do.</h2>
+      <h2 style="margin-top:22px">Three things SoundCue<br>will not do.</h2>
     </div>
     <div class="cols" data-rv>
       <div>
         <p class="num">01</p>
-        <h3>It will not diagnose.</h3>
-        <p>There is no diagnosis field in the output, by design. It explains what the report says and hands the decision to the doctor.</p>
+        <h3>It will not guess.</h3>
+        <p>Under the threshold it abstains and says it is unsure. A false alert teaches you to ignore the real one.</p>
       </div>
       <div>
         <p class="num">02</p>
-        <h3>It will not guess a value.</h3>
-        <p>If a row is blurry or cut off, the report says so in a "not readable" list instead of inventing a number.</p>
+        <h3>It will not cover an emergency.</h3>
+        <p>An awareness aid, not a safety device. Not for smoke or CO alarms, medical monitoring, or anything where a missed sound could hurt someone.</p>
       </div>
       <div>
         <p class="num">03</p>
-        <h3>It will not send your photo anywhere.</h3>
-        <p>The image goes to your laptop and stays there. Saving a report to an account is a separate, deliberate tap.</p>
+        <h3>It will not send your audio anywhere.</h3>
+        <p>No server, no account, no telemetry. The microphone stream is processed in the page and never uploaded.</p>
       </div>
     </div>
   </div>
@@ -477,144 +445,146 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   <div class="wrap">
     <div class="sec-head" data-rv>
       <p class="eyebrow">03 — What you get back</p>
-      <h2 style="margin-top:22px">Every value, against<br>the printed range.</h2>
-      <p class="lede">Not a wall of numbers. A paragraph, the flagged rows with the range they came from, and the questions worth asking next.</p>
+      <h2 style="margin-top:22px">A timeline you<br>can read at a glance.</h2>
+      <p class="lede">Not a stream of raw detections. Each event carries the sound, how sure the model was, and how urgent you decided it is.</p>
     </div>
     <div class="split" data-rv>
       <div>
         <div class="fitem">
-          <h3>A paragraph, not a wall of numbers</h3>
-          <p>What the report is, which numbers are off, and what that usually means, in the language you picked.</p>
+          <h3>An event timeline</h3>
+          <p>Every detection lands as a row with the class, the confidence and the time. The same sound inside ten seconds merges into one event.</p>
         </div>
         <div class="fitem">
-          <h3>High, low or normal, with the range it came from</h3>
-          <p>Each row keeps the value, the unit and the range printed on the paper, plus one plain sentence about what that value does in the body.</p>
+          <h3>Urgency tiers you set</h3>
+          <p>Ten classes, each with a starting tier you can change for your own home: high, medium, low, or off entirely.</p>
         </div>
         <div class="fitem">
-          <h3>Three to five things worth asking</h3>
-          <p>Written for a short consultation, in your language, so the appointment starts with the right question instead of the first one you think of.</p>
+          <h3>The confidence, always visible</h3>
+          <p>A 0.56 and a 0.98 never look the same. The number that produced the alert is printed on it.</p>
         </div>
         <div class="fitem">
-          <h3>What it could not read, said out loud</h3>
-          <p>A short list of the rows the photo did not give up, instead of a number that looks fine and is not.</p>
+          <h3>A screen flash for the loud ones</h3>
+          <p>High-tier alerts flash the page, which is the part that works when you are not looking at the tab.</p>
         </div>
         <div class="fitem">
-          <h3>Read aloud, offline</h3>
-          <p>The phone's own text-to-speech reads the summary, the flagged values and the questions. No audio leaves the device.</p>
+          <h3>A log you can take with you</h3>
+          <p>Export the timeline as CSV, or clear it. Nothing is stored anywhere but the page.</p>
         </div>
       </div>
       <div>
         <div class="frame">
-          <img src="../shots/values.png" width="640" height="1385" alt="The Janch result screen: values with their printed ranges, high, normal and low marks, and the questions to ask a doctor." loading="lazy">
+          <img src="sc-shot-clips.png" width="780" height="1144" alt="The clip library in the app: ten held-out ESC-50 test clips, one for each alert class, each labelled as held out from training." loading="lazy">
         </div>
-        <p class="fcap">The result screen. Synthetic sample data.</p>
+        <p class="fcap">The clip library: ten held-out recordings, one per class, playable without a microphone.</p>
       </div>
     </div>
     <div class="stats" data-rv>
-      <div class="stat"><b>20–90 s</b><span>per report, on a CPU laptop</span></div>
-      <div class="stat"><b>3</b><span>languages: English, Telugu, Hindi</span></div>
-      <div class="stat"><b>₹0</b><span>per scan, because the model is yours</span></div>
-      <div class="stat"><b>0</b><span>photos sent to any server</span></div>
+      <div class="stat"><b>4 s</b><span>window, classified every 2 s</span></div>
+      <div class="stat"><b>10</b><span>alert classes, ESC-50</span></div>
+      <div class="stat"><b>93.75%</b><span>test accuracy, 80 clips</span></div>
+      <div class="stat"><b>0</b><span>bytes of audio uploaded</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec sec-line" id="doctor">
+<section class="sec sec-line" id="evidence">
   <div class="wrap">
     <div class="sec-head" data-rv>
-      <p class="eyebrow">04 — Hand it to a doctor</p>
-      <h2 style="margin-top:22px">A link and a PIN.<br>Nothing to install.</h2>
-      <p class="lede">The doctor's browser opens a read-only page: the summary, every value with its reading, the questions, and the date the link dies.</p>
+      <p class="eyebrow">04 — The evidence, read honestly</p>
+      <h2 style="margin-top:22px">Measured, then<br>re-measured.</h2>
+      <p class="lede">Every number is a re-run of the shipped weights on the official test split, because the original training logs and checkpoints were lost.</p>
     </div>
     <div class="split rev" data-rv>
       <div>
         <div class="step">
           <p class="n">01</p>
           <div>
-            <h3>Make the link</h3>
-            <p>One tap on the report you saved. Janch makes a random token and a 4-digit PIN.</p>
+            <h3>The split</h3>
+            <p>ESC-50, ten alert-relevant classes, 400 clips. Folds 1–3 train, fold 4 validates, fold 5 tests. No clip overlaps a fold.</p>
           </div>
         </div>
         <div class="step">
           <p class="n">02</p>
           <div>
-            <h3>Send them separately</h3>
-            <p>WhatsApp the link, say the PIN out loud. Neither half is much use alone.</p>
+            <h3>The caveat</h3>
+            <p>Fold 5 was held out from training, but its clips were inspected during development. Read 93.75% as a development-exposed benchmark, not pristine validation.</p>
           </div>
         </div>
         <div class="step">
           <p class="n">03</p>
           <div>
-            <h3>It expires on its own</h3>
-            <p>Seven days by default, revocable any time, and it stops after 50 views.</p>
+            <h3>What it does not prove</h3>
+            <p>Ten clean, single-event recordings. It is not evidence of reliable performance in a real home, where sounds overlap, echo and arrive through walls.</p>
           </div>
         </div>
-        <a class="tlink" href="../share/preview.html">See a sample doctor view
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="tlink" href="https://mjanthony819.github.io/soundcue/">See the evaluation in the app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
         <p style="margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px;max-width:42ch">
-          The doctor needs no account, no app and no login. Just the link, the PIN, and a browser.</p>
+          Per-class precision and recall, the confusion matrix and all five errors are in the app, not hidden in a README.</p>
       </div>
       <div>
         <div class="browser">
-          <div class="bbar"><i></i><span>janch-site/share · read only, sample data</span></div>
-          <img src="doctor-view.png" width="1488" height="2100" alt="What the doctor sees: the report summary, each value with its printed range and reading, and the questions." loading="lazy">
+          <div class="bbar"><i></i><span>soundcue · evidence, fold-5 test split</span></div>
+          <img src="sc-shot-evidence.png" width="780" height="1295" alt="The Evidence screen in the app: the development-exposed caveat, then the CNN at 93.8% on the test fold against a 56.3% baseline." loading="lazy">
         </div>
-        <p class="fcap">The page a doctor opens. Sample data.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="sec invert" id="data">
-  <div class="wrap">
-    <div class="sec-head center" data-rv>
-      <p class="eyebrow">05 — Where your data goes</p>
-      <h2 style="margin-top:22px;max-width:22ch;margin-left:auto;margin-right:auto">The database cannot read your report unless you are the one asking.</h2>
-      <p class="lede">Row level security is on for every table, and the public key has no grant on any of them. The only door a doctor's browser can knock on is one function that checks the token, the PIN, the expiry and the view count first.</p>
-    </div>
-    <div class="cols" data-rv>
-      <div>
-        <p class="num">01</p>
-        <h3>Photos stay local</h3>
-        <p>The image never reaches a server. Only the text you choose to save is stored, under your own user id.</p>
-      </div>
-      <div>
-        <p class="num">02</p>
-        <h3>Hashes, not secrets</h3>
-        <p>Share tokens and PINs are stored as hashes. A dump of the table does not hand anyone a working link.</p>
-      </div>
-      <div>
-        <p class="num">03</p>
-        <h3>Rate limited</h3>
-        <p>Ten wrong PINs in ten minutes locks that share down, per address, before anyone can sit and guess.</p>
+        <p class="fcap">The Evidence screen, as it appears in the app.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="limits">
+<section class="sec invert" id="limits">
+  <div class="wrap">
+    <div class="sec-head center" data-rv>
+      <p class="eyebrow">05 — Limits, privacy, honest scope</p>
+      <h2 style="margin-top:22px;max-width:24ch;margin-left:auto;margin-right:auto">Audio is processed on this device and never leaves it.</h2>
+      <p class="lede">That is the whole privacy model. There is nothing to opt out of, because nothing is sent.</p>
+    </div>
+    <div class="cols" data-rv>
+      <div>
+        <p class="num">01</p>
+        <h3>Not a safety device</h3>
+        <p>An awareness aid and a research prototype. Do not rely on it for emergencies, smoke or CO alarms, or medical monitoring.</p>
+      </div>
+      <div>
+        <p class="num">02</p>
+        <h3>Not a home validation</h3>
+        <p>80 clean test clips of ten classes. Overlapping sounds, echo and distance pull accuracy down, and the noise slider in the app shows that happening live.</p>
+      </div>
+      <div>
+        <p class="num">03</p>
+        <h3>Not a commercial licence</h3>
+        <p>The app code is MIT. The weights and demo clips inherit ESC-50's CC BY-NC 3.0, so this stays a non-commercial prototype.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-line" id="cost">
   <div class="wrap">
     <div class="sec-head" data-rv>
       <p class="eyebrow">06 — What it costs</p>
-      <h2 style="margin-top:22px">Free while it is<br>a student project.</h2>
-      <p class="lede">There is no pricing page to hide behind. Here is the honest shape of it.</p>
+      <h2 style="margin-top:22px">Free to use,<br>open to read.</h2>
+      <p class="lede">No pricing page, no account, no upsell. Here is the honest shape of it.</p>
     </div>
     <div class="price" data-rv>
       <div>
-        <div class="amount">₹0<small>per scan</small></div>
-        <p class="pcopy">The model runs on hardware you already own, so a scan costs nothing but electricity and a minute of waiting.</p>
+        <div class="amount">Free<small>in the browser</small></div>
+        <p class="pcopy">The model is 79,866 parameters, so it runs on the device you already own. No API, no key, no per-minute billing.</p>
         <ul class="rows">
-          <li>MedGemma 4B, open weights, one command</li>
-          <li>No API key, no per-report billing</li>
-          <li>Works with the laptop offline</li>
+          <li>No account, no sign-up, no email</li>
+          <li>Works offline once the page has loaded</li>
+          <li>Chrome, Edge or Firefox, on HTTPS or localhost</li>
         </ul>
       </div>
       <div>
-        <div class="amount">A pilot<small>is the next step</small></div>
-        <p class="pcopy">What this needs before it is a product: a hundred real reports, compared line by line with the printed values, and a native speaker reviewing the Telugu and Hindi.</p>
+        <div class="amount">MIT<small>for the app code</small></div>
+        <p class="pcopy">The code is open. The weights carry ESC-50's non-commercial licence, so it is a prototype you can read and run, not a product you can sell.</p>
         <ul class="rows">
-          <li>Accuracy on real photos is unmeasured</li>
-          <li>Handwriting is weak; printed reports first</li>
-          <li>Not a medical device, and not positioned as one</li>
+          <li>Source, weights and evaluation scripts on GitHub</li>
+          <li>Demo clips credited per file</li>
+          <li>Built solo for IdeaLab Hacks</li>
         </ul>
       </div>
     </div>
@@ -624,16 +594,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
 <div class="cta sec-line" id="get">
   <div class="wrap">
     <div data-rv>
-      <h2>Try it on your own report.</h2>
+      <h2>Try it on a clip.</h2>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#get">Get the app
+        <a class="btn btn-primary" href="https://mjanthony819.github.io/soundcue/">Open SoundCue
           <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="btn btn-ghost" href="#how">Read how it works
+        <a class="btn btn-ghost" href="#evidence">Read the evidence
           <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
-      <p class="note">Expo Go, Android and iOS. The model runs on your laptop, on your own Wi-Fi.</p>
+      <p class="note">Ten held-out clips, no microphone needed. Chrome, Edge or Firefox.</p>
     </div>
   </div>
 </div>
@@ -642,24 +612,24 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   <div class="wrap">
     <div class="fcols">
       <div>
-        <a class="brand" href="#top" aria-label="Janch" style="margin-bottom:16px"><svg class="mark" viewBox="0 0 86.3 34" height="32" width="81.2" aria-hidden="true" focusable="false" role="img"><title>Janch</title><g transform="scale(0.03393214)"><path fill="#FF5532" d="M195 0H443L633 190V440L320 753L193 626L503 316L313 126L0 439V195Z"/><path fill="#DC3801" d="M128 67L195 0L313 126Z"/><path fill="#DC3801" d="M553 110L633 190L503 316Z"/><path fill="#FF4701" d="M320 754L444 878L320 1002L196 878Z"/></g><g fill="#f4f3ee"><path transform="translate(33.766 24.500) scale(0.01875000 -0.01875000)" d="M-2.5 -150V-144Q21.5 -109.5 41.25 -73.625Q61 -37.75 72.75 12.375Q84.5 62.5 84.5 139.5V780H238.5V139.5Q238.5 58 227.5 4.75Q216.5 -48.5 199.375 -84.625Q182.25 -120.75 163.75 -150Z"/><path transform="translate(39.091 24.500) scale(0.01875000 -0.01875000)" d="M280.25 -12.75Q198 -12.75 144.0 27.375Q90 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199 612.75 280 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381 95.25 419.375 150.875Q457.75 206.5 457.75 300Q457.75 394.25 419.375 449.5Q381 504.75 316.5 504.75Q257 504.75 223.625 452.875Q190.25 401 190.25 300Q190.25 199 223.625 147.125Q257 95.25 316.5 95.25Z"/><path transform="translate(51.222 24.500) scale(0.01875000 -0.01875000)" d="M77 0V600H213.5V510H237.5Q255.25 556.25 293.875 585.625Q332.5 615 403.5 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/><path transform="translate(63.166 24.500) scale(0.01875000 -0.01875000)" d="M315.75 -15Q179 -15 107.875 70.375Q36.75 155.75 36.75 300Q36.75 450.75 111.5 532.875Q186.25 615 317.25 615Q432.75 615 499.875 553.125Q567 491.25 580.25 382.5H434Q426.5 442.75 396.75 475.125Q367 507.5 318.75 507.5Q255.5 507.5 222.875 453.25Q190.25 399 190.25 300Q190.25 201 222.5 146.75Q254.75 92.5 318 92.5Q367 92.5 396.75 125.25Q426.5 158 434 217.5H580.25Q565.75 110 498.375 47.5Q431 -15 315.75 -15Z"/><path transform="translate(73.985 24.500) scale(0.01875000 -0.01875000)" d="M77 0V800H225.5V526.5H249.5Q270 566.25 306.125 590.625Q342.25 615 404 615Q504.75 615 554.125 551.625Q603.5 488.25 603.5 382V0H455V356Q455 422 431.5 457.5Q408 493 355.75 493Q294 493 259.75 444.5Q225.5 396 225.5 323.75V0Z"/></g></svg></a>
-        <p style="max-width:36ch">A lab report, explained in the language you actually think in. Built as a student project, tested in the open.</p>
+        <a class="brand" href="#top" aria-label="SoundCue" style="margin-bottom:16px">SoundCue<i>.</i></a>
+        <p style="max-width:36ch">A visual sound-awareness companion, built as an accessibility aid for Deaf and hard-of-hearing people.</p>
       </div>
       <div>
         <p class="head">The app</p>
-        <p>Source on GitHub, private while it is a student project</p>
-        <p style="margin-top:8px">Expo Go, Android and iOS</p>
-        <p style="margin-top:8px">Model: MedGemma 4B via Ollama</p>
+        <a href="https://mjanthony819.github.io/soundcue/">mjanthony819.github.io/soundcue</a>
+        <a href="https://github.com/mjanthony819/soundcue" style="margin-top:8px">Source on GitHub</a>
+        <p style="margin-top:8px">Model: 79,866-parameter CNN, in the browser</p>
       </div>
       <div>
         <p class="head">Read next</p>
         <a href="#how">How it works</a>
-        <a href="#doctor">Doctor links</a>
-        <a href="../share/preview.html">A sample doctor view</a>
-        <a href="#limits">Limits</a>
+        <a href="#evidence">The evidence</a>
+        <a href="#limits">Limits and privacy</a>
+        <a href="#cost">What it costs</a>
       </div>
     </div>
-    <p class="fine">Janch explains a report. It does not diagnose anything, and it does not give dosing advice. Every document and every model output on this page is synthetic and labelled as a stand-in. Built by M J Anthony, a dual degree student.</p>
+    <p class="fine">SoundCue is an awareness aid, not a safety device. It was evaluated on 80 clean test clips of 10 sound classes, not in real homes. Built by M J Anthony, a dual degree student.</p>
   </div>
 </footer>
 
@@ -675,9 +645,6 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px}
   });
   m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.setAttribute('aria-expanded','false');m.classList.remove('open');});});
   }
-  var play=document.getElementById('play'), v=document.getElementById('demo');
-  if(play&&v){ play.addEventListener('click',function(){ v.play(); play.style.display='none'; });
-    v.addEventListener('pause',function(){ if(v.currentTime===0) play.style.display='grid'; }); }
   try{
     var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: no-preference)');
     if(!mq||!mq.matches||!('IntersectionObserver' in window)) return;
