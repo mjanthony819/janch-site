@@ -46,13 +46,6 @@
     var pal = PAL[cv.dataset.pal] || PAL.janch;
     var pal2 = PAL2[cv.dataset.pal] || PAL2.janch;
 
-    var LOW_W = 340, LOW_H = 120;
-    var off = document.createElement('canvas');
-    off.width = LOW_W; off.height = LOW_H;
-    var octx = off.getContext('2d');
-    var frame = octx.createImageData(LOW_W, LOW_H);
-    var data = frame.data;
-
     var cols = [], N = 0, gap = 3, dpr = 1;
 
     function layout() {
@@ -83,57 +76,51 @@
       ];
     }
 
+    function css(c) {
+      return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+    }
+
+    /* Each column is one soft vertical gradient of its own, like a strip of
+       film: a dark head, a lit band that drifts, and a dark foot. Adjacent
+       columns carry different colour, so the band reads as iridescent and
+       never as a repeating pattern. */
     function draw(t) {
-      var px = data, o = 0;
-      for (var y = 0; y < LOW_H; y++) {
-        var v = y / LOW_H;
-        for (var x = 0; x < LOW_W; x++) {
-          var u = x / LOW_W;
-          var c = Math.min(N - 1, Math.floor(u * N));
-          var col = cols[c];
-          var ph = col.p * 6.2832 + c * 0.42;
+      var w = cv.width, h = cv.height;
+      var cw = w / N;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < N; i++) {
+        var col = cols[i];
+        var p = col.p - Math.floor(col.p);
+        var wob = 0.5 + 0.5 * Math.sin(p * 6.2832 + i * 1.3);
 
-          /* one continuous liquid field across the whole band, so the
-             colour flows through the column gaps instead of repeating */
-          var w = 0.62 * Math.sin(u * 3.6 + t * 0.26)
-                + 0.40 * Math.sin(v * 2.4 - t * 0.32 + u * 2.0)
-                + 0.22 * Math.sin((u * 2.4 - v * 1.6) + t * 0.44);
+        /* warm at one end of the band, cool at the other */
+        var mix = 0.5 + 0.5 * Math.sin(i * 0.82 + t * 0.07);
+        mix = mix * mix * (3 - 2 * mix) * 0.7;
 
-          var s = v * 2.05 + w * 0.50 + 0.05 * Math.sin(u * 6.0 + t * 0.18);
+        var dark = ramp(pal, 0.03 + 0.05 * wob);
+        var lit = ramp(pal, 0.52 + 0.16 * wob);
+        var hi = ramp(pal2, 0.78 + 0.1 * wob);
 
-          /* soft specular ribbons riding the warp */
-          var spec = Math.pow(Math.max(0, Math.sin((s * 1.5 + 0.18) * 3.14159)), 9);
+        var c1 = [dark[0] * 0.55 + 4, dark[1] * 0.55 + 4, dark[2] * 0.55 + 5];
+        var c2 = [
+          lit[0] * (1 - mix) + hi[0] * mix,
+          lit[1] * (1 - mix) + hi[1] * mix,
+          lit[2] * (1 - mix) + hi[2] * mix
+        ];
+        var c3 = [c2[0] * 0.34 + 3, c2[1] * 0.34 + 3, c2[2] * 0.34 + 4];
 
-          var warm = ramp(pal, s), cool = ramp(pal2, s + 0.18);
-          var k = 0.5 + 0.5 * Math.sin(u * 2.4 + t * 0.16);
-          k = k * k * (3 - 2 * k) * 0.62;
+        var g = ctx.createLinearGradient(0, h * (0.02 + 0.3 * (1 - wob)), 0, h * (0.85 + 0.3 * wob));
+        g.addColorStop(0, css(c1));
+        g.addColorStop(0.34 + 0.14 * Math.sin(p * 6.2832 + i), css(c2));
+        g.addColorStop(0.68 + 0.1 * Math.cos(p * 6.2832 + i * 0.7), css(c3));
+        g.addColorStop(1, css(c1));
 
-          /* held low on purpose: the band is a texture, not a picture */
-          var q = 0.60 + 0.10 * Math.sin(u * 1.7 - t * 0.12);
-          var rgb = [
-            (warm[0] * (1 - k) + cool[0] * k) * q,
-            (warm[1] * (1 - k) + cool[1] * k) * q,
-            (warm[2] * (1 - k) + cool[2] * k) * q
-          ];
-          var lift = spec * 26 + 2;
-          px[o++] = Math.min(200, rgb[0] + lift) * 0.86 + 1.5;
-          px[o++] = Math.min(200, rgb[1] + lift) * 0.86 + 1.5;
-          px[o++] = Math.min(200, rgb[2] + lift) * 0.86 + 2;
-          px[o++] = 255;
-        }
+        ctx.fillStyle = g;
+        ctx.fillRect(i * cw, 0, cw - gap, h);
       }
-      octx.putImageData(frame, 0, 0);
-
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(off, 0, 0, LOW_W, LOW_H, 0, 0, cv.width, cv.height);
-
-      /* hairline gaps between columns */
-      var cw = cv.width / N;
       ctx.fillStyle = '#08080a';
-      for (var i = 1; i < N; i++) {
-        ctx.fillRect(Math.round(i * cw - gap / 2), 0, gap, cv.height);
+      for (var j = 1; j < N; j++) {
+        ctx.fillRect(Math.round(j * cw - gap / 2), 0, gap, h);
       }
     }
 
