@@ -33,9 +33,9 @@
     var ctx = cv.getContext('2d');
     var PAL = {
       /* deep ember -> vermilion -> peach -> cream (Janch) */
-      janch: [[9, 6, 6], [48, 14, 9], [140, 38, 15], [255, 85, 50], [255, 168, 128], [248, 236, 226]],
+      janch: [[6, 4, 4], [26, 8, 6], [88, 22, 10], [190, 58, 26], [255, 124, 84], [252, 214, 186]],
       /* deep moss -> lime -> chartreuse -> pale (SoundCue) */
-      soundcue: [[7, 10, 7], [30, 58, 20], [104, 168, 62], [186, 232, 108], [226, 246, 178], [244, 249, 236]]
+      soundcue: [[5, 8, 5], [18, 40, 14], [72, 132, 44], [150, 206, 74], [214, 240, 150], [244, 250, 232]]
     };
     var pal = PAL[cv.dataset.pal] || PAL.janch;
 
@@ -86,18 +86,21 @@
           var col = cols[c];
           var ph = col.p * 6.2832 + c * 0.42;
 
-          /* vertical warp: three slow waves, each column out of phase */
-          var w = 0.55 * Math.sin(v * 4.4 + ph + t * col.speed * col.dir)
-                + 0.33 * Math.sin(v * 7.9 - ph * 1.3 + u * 3.1)
-                + 0.22 * Math.sin(u * 9.4 + ph * 0.8 + t * 0.12);
+          /* one continuous liquid field across the whole band, so the
+             colour flows through the column gaps instead of repeating */
+          var w = 0.62 * Math.sin(u * 3.6 + t * 0.26)
+                + 0.40 * Math.sin(v * 2.4 - t * 0.32 + u * 2.0)
+                + 0.22 * Math.sin((u * 2.4 - v * 1.6) + t * 0.44)
+                + 0.09 * Math.sin(ph + v * 5.0);
 
-          var s = v * 1.9 + w * 0.42 + col.p * 0.9;
+          var s = v * 1.22 + w * 0.46 + 0.05 * col.p
+                + 0.04 * Math.sin(u * 6.0 + t * 0.18);
 
-          /* specular ribbon that rides the warp */
-          var spec = Math.pow(Math.max(0, Math.sin((s * 2.15 + ph) * 3.14159)), 7);
+          /* one soft specular ribbon riding the warp */
+          var spec = Math.pow(Math.max(0, Math.sin((s * 1.7 + 0.18) * 3.14159)), 8);
 
           var rgb = sample(s);
-          var lift = spec * 78 + 6;
+          var lift = spec * 40 + 3;
           px[o++] = Math.min(255, rgb[0] + lift);
           px[o++] = Math.min(255, rgb[1] + lift);
           px[o++] = Math.min(255, rgb[2] + lift);
@@ -189,12 +192,14 @@
         );
       }
 
-      M.inView('.sec, .cta', function (el) {
-        var items = el.querySelectorAll('[data-rv]');
+      Array.prototype.forEach.call(document.querySelectorAll('.sec, .cta'), function (sec) {
+        var items = sec.querySelectorAll('[data-rv]');
         if (!items.length) return;
-        M.animate(items, { opacity: [0, 1], y: [18, 0] },
-          { delay: M.stagger(0.055), duration: 0.78, easing: [0.22, 1, 0.36, 1] });
-      }, { amount: 0.12, margin: '0px 0px -6% 0px' });
+        M.inView(sec, function () {
+          M.animate(items, { opacity: [0, 1], y: [18, 0] },
+            { delay: M.stagger(0.055), duration: 0.78, easing: [0.22, 1, 0.36, 1] });
+        }, { amount: 0.1, margin: '0px 0px -6% 0px' });
+      });
     } catch (e) {
       root.classList.remove('motion');
     }
