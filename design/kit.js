@@ -46,7 +46,7 @@
     var pal = PAL[cv.dataset.pal] || PAL.janch;
     var pal2 = PAL2[cv.dataset.pal] || PAL2.janch;
 
-    var LOW_W = 300, LOW_H = 110;
+    var LOW_W = 340, LOW_H = 120;
     var off = document.createElement('canvas');
     off.width = LOW_W; off.height = LOW_H;
     var octx = off.getContext('2d');
@@ -108,15 +108,17 @@
           var k = 0.5 + 0.5 * Math.sin(u * 2.4 + t * 0.16);
           k = k * k * (3 - 2 * k) * 0.62;
 
+          /* held low on purpose: the band is a texture, not a picture */
+          var q = 0.60 + 0.10 * Math.sin(u * 1.7 - t * 0.12);
           var rgb = [
-            warm[0] * (1 - k) + cool[0] * k,
-            warm[1] * (1 - k) + cool[1] * k,
-            warm[2] * (1 - k) + cool[2] * k
+            (warm[0] * (1 - k) + cool[0] * k) * q,
+            (warm[1] * (1 - k) + cool[1] * k) * q,
+            (warm[2] * (1 - k) + cool[2] * k) * q
           ];
-          var lift = spec * (34 + 10 * Math.sin(col.p * 6.2832)) + 3;
-          px[o++] = Math.min(255, rgb[0] + lift);
-          px[o++] = Math.min(255, rgb[1] + lift);
-          px[o++] = Math.min(255, rgb[2] + lift);
+          var lift = spec * 26 + 2;
+          px[o++] = Math.min(200, rgb[0] + lift) * 0.86 + 1.5;
+          px[o++] = Math.min(200, rgb[1] + lift) * 0.86 + 1.5;
+          px[o++] = Math.min(200, rgb[2] + lift) * 0.86 + 2;
           px[o++] = 255;
         }
       }
