@@ -13,6 +13,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="./kit.css?v=11">
+<style>
+  /* one honest line where the two dead header actions were */
+  .nav .nobuild{margin:0;font-size:11.5px;line-height:1.4;color:var(--ink-3);text-align:right;max-width:240px}
+  .nav .nobuild .nb-short{display:none}
+  @media (max-width:900px){
+    .nav .nobuild{font-size:10.5px;max-width:150px}
+    .nav .nobuild .nb-long{display:none}
+    .nav .nobuild .nb-short{display:inline}
+  }
+</style>
 </head>
 <body>
 
@@ -33,8 +43,7 @@
       <a href="#limits">Limits</a>
     </nav>
     <div class="right">
-      <a class="signin" href="#get">Sign in</a>
-      <a class="btn btn-solid btn-sm" href="#get">Get the app</a>
+      <p class="nobuild"><span class="nb-long">No public build yet. The walkthrough on this page is the demo.</span><span class="nb-short">No public build yet</span></p>
     </div>
   </div>
 </header>
