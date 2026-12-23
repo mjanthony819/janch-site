@@ -309,6 +309,13 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
   #jreveal .jr-mark path,#jreveal .jr-word{animation:none;opacity:1;transform:none}
   #jreveal{transition:opacity .2s linear}
 }
+.bar .nobuild{margin:0;font-size:12.5px;line-height:1.35;color:rgba(244,243,238,.6);text-align:right;max-width:250px}
+.bar .nobuild .nb-short{display:none}
+@media (max-width:760px){
+  .bar .nobuild{font-size:11.5px;max-width:140px}
+  .bar .nobuild .nb-long{display:none}
+  .bar .nobuild .nb-short{display:inline}
+}
 </style>
 </head>
 <body>
@@ -346,8 +353,7 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
       <a href="#limits">Limits</a>
     </nav>
     <div class="right">
-      <a class="signin" href="#get">Sign in</a>
-      <a class="btn btn-light btn-sm" href="#get">Get the app</a>
+      <p class="nobuild"><span class="nb-long">No public build yet. The walkthrough on this page is the demo.</span><span class="nb-short">No public build yet</span></p>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -356,7 +362,6 @@ footer{border-top:1px solid var(--rule);padding:56px 0 40px}
     <a href="#doctor">Doctor link</a>
     <a href="#data">Your data</a>
     <a href="#limits">Limits</a>
-    <a href="#get">Sign in</a>
   </div>
 </header>
 
